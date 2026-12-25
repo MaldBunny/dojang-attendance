@@ -44,7 +44,8 @@ tap('Record payment'); shot('pay'); back(); back()
 tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); back(); back()
 sh('input swipe 500 1400 500 400 300'); time.sleep(1); shot('settings')
 tap('Check update', wait=6); shot('checked')
-tap('Google Sheet'); tap('Connection code'); shot('keyboard')
+tap('Google Sheet'); 
+b = [b for t, b in nodes() if t == 'Cancel'][-1]; sh(f'input tap 540 {b[1]-110}'); time.sleep(2); shot('keyboard')
 sh("input text 'https://script.google.com/macros/s/AKfycbNotReal/exec#00000000000000000000000000000000'"); time.sleep(1); tap('Connect', last=True, wait=9); shot('wrongcode'); back(); back()
 if not [1 for t, _ in nodes() if t == 'Settings']: start(2)
 if os.environ.get('UPDATE'):

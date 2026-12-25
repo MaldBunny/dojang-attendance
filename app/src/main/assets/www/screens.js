@@ -423,8 +423,8 @@
   setInterval(() => { S.begin(); const e = document.activeElement; if (top() && !(e && e.tagName === 'INPUT') && !(top().state.drag)) draw(); }, 60000);
   window.addEventListener('resize', () => { if (top()) draw(); });
   const css = document.createElement('style'); css.textContent = window.SPLASH_CSS; document.head.appendChild(css);
-  const go = () => { if (!splashEl.firstChild) return; splashEl.textContent = ''; draw(); S.sync(); };
-  if (window.NO_SPLASH) { S.begin(); tab('Main'); S.sync(); }
+  const go = () => { if (!splashEl.firstChild) return; splashEl.textContent = ''; document.body.className = 'open'; draw(); S.sync(); };
+  if (window.NO_SPLASH) { document.body.className = 'open'; S.begin(); tab('Main'); S.sync(); }
   else {
     render(splashEl, 'Splash', {});
     const last = setTimeout(go, 3000);
