@@ -35,8 +35,13 @@ tap_xy = lambda x, y: (sh(f'input tap {x} {y}'), time.sleep(1.5))
 ver = lambda: sh(f'dumpsys package {PKG} | grep versionName').strip()
 print('BEFORE', ver()); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow')
 start(8); tap('Students'); tap('Add student'); shot('form')
-b = [b for t, b in nodes() if t.startswith('Name')][-1]; tap_xy(500, b[3] + 70); sh("input text 'Test%sKid'"); time.sleep(1); back(); tap('Credits'); tap('Save student'); shot('student')
-tap('Settings'); tap('Check update', wait=6); shot('found'); tap('Update', wait=15); shot('android-asks')
+b = [b for t, b in nodes() if t.startswith('Name')][-1]; tap_xy(500, b[3] + 70); sh("input text 'Test%sKid'"); time.sleep(1); back(); tap('Credits'); shot('filled'); tap('Save student') or tap_xy(540, 2160); time.sleep(2); shot('student')
+tap('Settings'); 
+for k in range(12):
+    tap('Check update', wait=6)
+    if any(t == 'Update' for t, _ in nodes()): break
+    print('limit?', k); time.sleep(20)
+shot('found'); tap('Update', wait=15); shot('android-asks')
 ns = [(t, b) for t, b in nodes() if t.lower() in ('update', 'install')]; print([t for t, _ in ns]); b = ns[-1][1]; tap_xy((b[0]+b[2])//2, (b[1]+b[3])//2); time.sleep(20); shot('installed')
 print('AFTER', ver()); start(8); tap('Students'); shot('student-kept'); print('KEPT', any('Test Kid' in t for t, _ in nodes())); tap('Settings'); shot('version'); print([t for t, _ in nodes() if 'Version' in t])
 tap('Check update', wait=6); shot('latest')

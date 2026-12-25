@@ -16,11 +16,35 @@ import java.net.URL
 /** Checks the GitHub releases of the repo for a newer APK, downloads it and opens Android's installer. */
 object Updater {
     /* The build fills in the GitHub repository it was built from. */
-    private const val API = "https://api.github.com/repos/" + BuildConfig.GITHUB_REPO + "/releases/latest"
+    private const val REPO = BuildConfig.GITHUB_REPO
+    private const val API = "https://api.github.com/repos/" + REPO + "/releases/latest"
+    private const val PAGE = "https://github.com/" + REPO + "/releases/latest"
 
     class Release(val version: String, val apkUrl: String)
 
-    fun fetchLatest(): Release {
+    /**
+     * The releases page forwards to the newest version, and has no limit on how often it is asked.
+     * GitHub's API does (per internet address, which phones on mobile data share), so it is only the back-up.
+     */
+    fun fetchLatest(): Release = try { fromPage() } catch (_: Exception) { fromApi() }
+
+    private fun fromPage(): Release {
+        val c = URL(PAGE).openConnection() as HttpURLConnection
+        c.instanceFollowRedirects = false
+        c.connectTimeout = 10000
+        c.readTimeout = 15000
+        c.setRequestProperty("User-Agent", "Dojang-Android")
+        try {
+            c.responseCode
+            val v = Regex("/releases/tag/v([0-9]+\\.[0-9]+\\.[0-9]+)$").find(c.getHeaderField("Location").orEmpty())?.groupValues?.get(1)
+                ?: throw IOException("No release found")
+            return Release(v, "https://github.com/$REPO/releases/download/v$v/Dojang-v$v.apk")
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    private fun fromApi(): Release {
         val c = URL(API).openConnection() as HttpURLConnection
         c.connectTimeout = 10000
         c.readTimeout = 15000
