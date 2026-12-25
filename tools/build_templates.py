@@ -36,14 +36,15 @@ s = rep(s, '<div style="flex: none; padding: 8px 20px 10px; background: #F4F5F8"
 s = rep(s, '</sc-for>\n</div>\n<sc-if value="{{empty}}">', '</sc-for>\n<sc-if value="{{empty}}">')
 s = rep(s, '<nav aria-label="Main"', '</sc-if>\n<nav aria-label="Main"')
 s = rep(s, '<button onClick="{{toggleVenue}}"', '<sc-if value="{{hasVenues}}"><button onClick="{{toggleVenue}}"')
-s = rep(s, '<path d="M6 9l6 6 6-6"></path></svg></button>\n</div>\n<button onClick="{{toggleCal}}"', '<path d="M6 9l6 6 6-6"></path></svg></button></sc-if>\n</div>\n<button onClick="{{toggleCal}}"')
+s = rep(s, '<path d="M6 9l6 6 6-6"></path></svg></button>\n</div>\n<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px">\n<button onClick="{{toggleCal}}"', '<path d="M6 9l6 6 6-6"></path></svg></button></sc-if>\n</div>\n<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px">\n<button onClick="{{toggleCal}}"')
 s = rep(s, 'right: 20px; width: 240px;', 'right: 20px; width: 240px; max-height: 70%; overflow-y: auto; box-sizing: border-box;')
 s = rep(s, '<span style="font-size: 13px; color: #5A6478">{{timeLabel}}</span>', '<sc-if value="{{timeLabel}}"><span style="font-size: 13px; color: #5A6478">{{timeLabel}}</span></sc-if>')
+s = rep(s, 'max-height: 640px', 'height: 76%')
 T['Main'] = s
 i = s.index('<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px">\n<button onClick="{{prevMonth}}"')
 j = s.index('<div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between">')
 CAL = s[i:j]
-i = s.index('<sc-if value="{{confirmOpen}}"'); CONFIRM = s[i:s.index('</sc-if>\n</div>', i)]
+i = s.index('<sc-if value="{{confirmOpen}}"'); CONFIRM = s[i:s.index('</sc-if>\n<sc-if value="{{pickerOpen}}"', i)]
 
 # ---------- Students
 s = tabs(load('Students'))
