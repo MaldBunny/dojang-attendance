@@ -49,7 +49,7 @@ b = [b for t, b in nodes() if t == 'Cancel'][-1]; sh(f'input tap 540 {b[1]-110}'
 sh("input text 'https://script.google.com/macros/s/AKfycbNotReal/exec#00000000000000000000000000000000'"); time.sleep(1); tap('Connect', last=True, wait=9); shot('wrongcode'); back(); back()
 if not [1 for t, _ in nodes() if t == 'Settings']: start(2)
 if os.environ.get('UPDATE'):
-    sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); tap('Update', wait=25); shot('installer')
+    sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); start(3); tap('Settings'); sh('input swipe 500 1400 500 400 300'); time.sleep(1); tap('Update', wait=3); shot('downloading'); time.sleep(20); shot('installer'); print('SCREEN', [t for t, _ in nodes() if t]); back()
 sh(f'am force-stop {PKG}'); start(6); shot('reopened')
 log = adb('logcat', '-d').stdout.decode(errors='replace')
 open(f'{OUT}/log.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium.*(CONSOLE|ERROR)|AndroidRuntime|FATAL|dojang', l))[-60000:])
