@@ -114,7 +114,7 @@
 
   /* ---- Today ---- */
   class Main extends Screen {
-    constructor() { super('Main', { date: null, opened: null, venue: null, slot: null, venueOpen: false, calOpen: false, drag: null, confirm: null, view: null }); }
+    constructor() { super('Main', { date: null, opened: null, venue: null, slot: null, venueOpen: false, calOpen: false, drag: null, confirm: null, view: null, pickerOpen: false, picked: [], query: '' }); }
     enter() { const t = D.today(); if (this.state.opened !== t) Object.assign(this.state, { opened: t, date: t, venue: null, slot: null }); }
     venues() {
       const m = new Map();
@@ -130,8 +130,9 @@
       const v = next ? next.venue : vs.some((x) => x.name === S.s.venue) ? S.s.venue : vs.length ? vs[0].name : null;
       return (st.venue = v);
     }
-    dim() { return this.state.confirm; }
-    closeOne() { const s = this.state; if (s.confirm) { this.set({ confirm: null }); return true; } if (s.venueOpen || s.calOpen) { this.set({ venueOpen: false, calOpen: false }); return true; } return false; }
+    dim() { return this.state.confirm || this.state.pickerOpen; }
+    sheet() { return this.state.pickerOpen; }
+    closeOne() { const s = this.state; if (s.pickerOpen) { this.set({ pickerOpen: false }); return true; } if (s.confirm) { this.set({ confirm: null }); return true; } if (s.venueOpen || s.calOpen) { this.set({ venueOpen: false, calOpen: false }); return true; } return false; }
     vals() {
       const st = this.state; if (!st.date) this.enter();
       const vs = this.venues(), venue = this.pickVenue(vs), t = D.today(), isToday = st.date === t, future = st.date > t;
@@ -154,9 +155,15 @@
       const MAX = Math.max(120, appEl.clientWidth - 40 - 2 - 6 - 48), rest = off ? MAX : 0;
       const x = st.drag ? st.drag.x : st.confirm ? (st.confirm === 'cancel' ? MAX : 0) : rest;
       const settle = (nx) => { if (!off && nx >= MAX * 0.9) this.set({ drag: null, confirm: 'cancel' }); else if (off && nx <= MAX * 0.1) this.set({ drag: null, confirm: 'undo' }); else this.set({ drag: null }); };
-      const dc = st.confirm === 'cancel';
+      const dc = st.confirm === 'cancel', extra = st.pickerOpen && c ? S.extras(st.date, c) : [], q = st.query.trim().toLowerCase();
+      const own = {}; if (st.pickerOpen && c) S.roster(st.date, c).forEach((s) => { if (extra.indexOf(s.id) < 0) own[s.id] = 1; });
+      const pick = st.pickerOpen && c ? S.students().filter((s) => !own[s.id] && (!q || s.name.toLowerCase().indexOf(q) >= 0)).map((s) => { const on = st.picked.indexOf(s.id) >= 0; return { key: s.id, name: s.name, belt: beltText(s.belt), color: beltColor(s.belt), on: on, tick: on ? '✓' : '', boxBg: on ? '#C8102E' : '#FFFFFF', boxBorder: on ? '#C8102E' : '#B9C0CE', toggle: () => this.set({ picked: on ? st.picked.filter((x) => x !== s.id) : st.picked.concat([s.id]) }) }; }) : [];
       const dateLabel = (isToday ? 'Today, ' : D.WK[D.day(st.date).getDay()] + ', ') + D.dmy(st.date);
       const out = {
+        canAdd: !!c && !off, pickerOpen: st.pickerOpen && !!c, pick: pick, noPick: !pick.length, query: st.query, setQuery: (e) => this.set({ query: e.target.value }),
+        openPicker: () => this.set({ pickerOpen: true, picked: S.extras(st.date, c), query: '', venueOpen: false, calOpen: false }), closePicker: () => { blur(); this.set({ pickerOpen: false }); },
+        doneText: st.picked.length === extra.length && st.picked.every((x) => extra.indexOf(x) >= 0) ? 'Done' : 'Save',
+        donePicker: () => { blur(); st.pickerOpen = false; S.setExtras(st.date, c, st.picked); },
         venueName: venue || 'Today', hasVenues: vs.length > 0, dateLabel: dateLabel, timeLabel: c ? (list.length > 1 ? '' : D.span(c.start, c.end)) : '',
         multi: list.length > 1, rows: rows, hasClass: !!c, empty: rows.length === 0, emptyText: !vs.length ? 'No classes yet' : c ? 'No students in this class' : 'No class at this venue on this day',
         slots: list.map((k, i) => ({ key: k.id, label: D.span(k.start, k.end), on: i === slot, aria: D.span(k.start, k.end), bg: i === slot ? INK : '#FFFFFF', fg: i === slot ? '#FFFFFF' : INK, border: i === slot ? INK : '#D5D9E2', pick: () => this.set({ slot: k.id }) })),
