@@ -1,0 +1,97 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# Never run two builds at once, so two builds can't take the same version number.
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stop if anything private is in the code
+        run: |
+          if git grep -nIE 'script\.google\.com/macros/s/[A-Za-z0-9_-]{20,}|docs\.google\.com/spreadsheets/d/[A-Za-z0-9_-]{20,}|BEGIN [A-Z ]*PRIVATE KEY' -- . ':!.github'; then
+            echo "::error::A private Google Sheet link or key was found in the code."
+            exit 1
+          fi
+          if git ls-files | grep -Ei '\.(jks|keystore|p12)$'; then echo "::error::A signing key is in the code."; exit 1; fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle 8.5 (matches Android Gradle Plugin 8.2)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Work out the next version (latest release + 1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LATEST=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)
+          LATEST=${LATEST#v}
+          if ! echo "$LATEST" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then LATEST="1.0.0"; fi
+          IFS=. read -r MAJ MIN PATCH <<< "$LATEST"
+          PATCH=$((PATCH + 1))
+          VERSION="$MAJ.$MIN.$PATCH"
+          CODE=$((MAJ * 1000000 + MIN * 1000 + PATCH))
+          echo "Latest release: $LATEST -> building $VERSION (code $CODE)"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "APP_VERSION_NAME=$VERSION" >> "$GITHUB_ENV"
+          echo "APP_VERSION_CODE=$CODE" >> "$GITHUB_ENV"
+
+      - name: Prepare the signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::The SIGNING_KEYSTORE_B64 secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build the signed APK
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: gradle assembleRelease --stacktrace
+
+      - name: Name the APK
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "Dojang-v$VERSION.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dojang-v${{ env.VERSION }}
+          path: Dojang-v*.apk
+
+      - name: Publish a GitHub release (used by "Check for updates")
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A leftover tag with this number (from a deleted release) would point at old code, so remove it first.
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null; then
+            git push origin --delete "v$VERSION"
+          fi
+          gh release create "v$VERSION" "Dojang-v$VERSION.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Dojang $VERSION" \
+            --notes "Built from ${GITHUB_REF_NAME} (${GITHUB_SHA::7})."

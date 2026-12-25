@@ -1,0 +1,16 @@
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/Inter-400.ttf)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/Inter-500.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/Inter-600.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/Inter-700.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#F4F5F8;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button,input,select{font-family:inherit}
+button{padding:0}
+input{-webkit-user-select:text;user-select:text}
+a{color:#1B2A4A;text-decoration:none}
+::-webkit-scrollbar{display:none}
+#app,.screen,#layer,#splash{position:absolute;inset:0}
+.screen{visibility:hidden}
+.screen.on{visibility:visible}
+#layer:empty,#splash:empty{display:none}
+#layer{z-index:5}
+#splash{z-index:9;background:#000}

@@ -1,0 +1,51 @@
+name: Try on virtual phones
+on:
+  push:
+    branches: [ test ]
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [ 26, 34 ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { java-version: '17', distribution: 'temurin' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.5' }
+      - name: Build
+        env: { APP_VERSION_NAME: 0.9.0, APP_VERSION_CODE: 900 }
+        run: |
+          mkdir -p out
+          gradle assembleDebug 2>&1 | tee out/build.txt; exit ${PIPESTATUS[0]}
+      - name: Let the virtual phone use hardware speed
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Use the app
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          UPDATE: ${{ hashFiles('e2e/update') }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb push e2e/demo-state.json /data/local/tmp/s.json
+            adb shell "run-as com.dojang.attendance mkdir -p files; run-as com.dojang.attendance cp /data/local/tmp/s.json files/data.json"
+            python3 e2e/drive.py out/api${{ matrix.api }} 2>&1 | tee out/run.txt
+      - name: Keep the pictures
+        if: always()
+        run: |
+          B=results-${{ matrix.api }}
+          rm -rf /tmp/r && mkdir /tmp/r && cp -r out/. /tmp/r/ && cd /tmp/r
+          git init -q -b $B && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "Results $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $B
