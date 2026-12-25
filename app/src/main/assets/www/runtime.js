@@ -42,7 +42,7 @@
       if (BOOL[n]) { const on = m ? !!v : true; if (el[n] !== on) el[n] = on; continue; }
       if (n === 'value' && el.tagName === 'INPUT') { const s = v == null ? '' : String(v); if (el.value !== s) el.value = s; continue; }
       const s = v == null ? '' : String(v);
-      if (el.getAttribute(n) !== s) el.setAttribute(n, s);
+      if ((OLD && n === 'style') || el.getAttribute(n) !== s) el.setAttribute(n, s);
     }
   }
   function build(tplNodes, scope, path, out) {
@@ -80,9 +80,32 @@
       while (at && at !== n && !keys.has(at.__k)) { const next = at.nextSibling; have.delete(at.__k); at.remove(); at = next; }
       if (n === at) at = at.nextSibling; else parent.insertBefore(n, at);
       if (w.t.nodeType === 3) { if (n.data !== w.text) n.data = w.text; }
-      else { attrs(n, w.t, w.scope); patch(n, w.t.childNodes, w.scope, w.path); }
+      else { if (OLD && !w.t.hasAttribute('style')) n.removeAttribute('style'); attrs(n, w.t, w.scope); patch(n, w.t.childNodes, w.scope, w.path); }
     }
     for (const c of have.values()) c.remove();
+    if (OLD) spread(parent);
+  }
+  /* Old web engines ignore "gap" between flex items, so the same space is added as margins. */
+  const OLD = window.FORCE_OLD || !(function () {
+    const d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden';
+    d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div'));
+    document.body.appendChild(d); const ok = d.scrollHeight === 1; d.remove(); return ok;
+  })();
+  function spread(box) {
+    const st = box.style;
+    if (!st || !/flex$/.test(st.display)) return;
+    const g = /(?:^|[\s;])gap:\s*(\d+)px/.exec(box.getAttribute('style') || '');
+    if (!g) return;
+    const gap = +g[1], col = /^column/.test(st.flexDirection);
+    if (window.FORCE_OLD) st.gap = '0px';
+    const add = (el, side) => { if (el.style[side] !== 'auto') el.style[side] = (parseFloat(el.style[side]) || 0) + gap + 'px'; };
+    let last = null;
+    for (const c of box.childNodes) {
+      if (c.nodeType === 3 && !c.data.trim()) continue;
+      if (c.nodeType === 1 && c.style.position === 'absolute') continue;
+      if (last) { if (c.nodeType === 1) add(c, col ? (st.flexDirection === 'column' ? 'marginTop' : 'marginBottom') : 'marginLeft'); else if (last.nodeType === 1) add(last, col ? 'marginBottom' : 'marginRight'); }
+      last = c;
+    }
   }
   window.render = function (root, name, vals) { patch(root, parse(name).childNodes, vals, ''); };
   document.addEventListener('keydown', (e) => {

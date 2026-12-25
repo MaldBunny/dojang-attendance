@@ -360,7 +360,7 @@
       return {
         add: () => push(new ClassForm(null)),
         week: names.map((d, i) => { const cs = all.filter((c) => c.day === d); return { name: d, none: !cs.length, line: i === 6 ? '0' : '1px solid #EEF0F4', classes: cs.map((c, j) => ({ key: c.id, venue: c.venue, time: D.span(c.start, c.end), line: j ? '1px dashed #E2E5EC' : '0', open: () => push(new ClassForm(c.id)) })) }; }),
-        syncText: S.syncing() ? 'Syncing' : !last ? 'Never synced' : 'Last synced ' + (last.slice(0, 10) === D.today() ? 'today' : D.dmy(last)) + ', ' + D.clock(last.slice(11, 16)),
+        syncText: S.syncing() ? 'Syncing' : !last ? 'Never synced' : 'Last synced ' + (last.slice(0, 10) === D.today() ? 'today' : D.wdm(last).slice(5)) + ', ' + D.clock(last.slice(11, 16)),
         pill: !con ? 'Not connected' : bad ? 'Not synced' : 'Connected', pillBg: !con || bad ? '#FFF3D5' : '#E3F3E8', pillFg: !con || bad ? AMBER : GREEN, spin: st.spin,
         doSync: () => { if (!con) connect(); else { this.set({ spin: st.spin + 360 }); S.sync(); } }, openConnect: connect,
         version: N ? N.version() : '1.0.0', updateText: L[1], updateLabel: L[0], updateColor: upd.state === 'error' ? RED : GREY, updateBusy: busy, updBg: hot ? '#C8102E' : '#FFFFFF', updBorder: hot ? '#C8102E' : '#D5D9E2', updFg: hot ? '#FFFFFF' : busy ? '#8A93A6' : INK,

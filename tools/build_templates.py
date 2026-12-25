@@ -172,6 +172,8 @@ for k, v in T.items():
     assert '.dc.html' not in v, k
     v = re.sub(r'\son([A-Z][a-zA-Z]*)="', lambda m: ' data-ev-' + {'change': 'input'}.get(m[1].lower(), m[1].lower()) + '="', v)
     v = re.sub(r'\s(hint-[a-z-]+)="[^"]*"', '', v)
+    v = v.replace('inset: 0;', 'top: 0; right: 0; bottom: 0; left: 0;')  # phones with an old web engine
+    assert 'inset:' not in v, k
     T[k] = v
 open(OUT, 'w').write('/* Made by tools/build_templates.py from the agreed design. Do not edit by hand. */\nwindow.TEMPLATES = ' + json.dumps(T, ensure_ascii=False, indent=0) + ';\nwindow.SPLASH_CSS = ' + json.dumps(css) + ';\n')
 print('ok', {k: len(v) for k, v in T.items()})
