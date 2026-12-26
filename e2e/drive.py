@@ -28,6 +28,14 @@ def tap(text, last=False, wait=1.2):
             b = f[-1 if last else 0]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(wait); print('tap', text); return True
         time.sleep(1)
     print('NOT FOUND', text, [t for t, _ in nodes() if t][:40]); return False
+def edits():
+    x = sh('uiautomator dump /sdcard/u.xml') and sh('cat /sdcard/u.xml')
+    return [list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]*)"', m[0])[1]))) for m in re.finditer(r'<node [^>]*class="android.widget.EditText"[^>]*>', x)]
+def poke(b): sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(1.5)
+def swipe(text, dx=0, dy=0, ms=500):
+    f = [b for t, b in nodes() if text in t]
+    if not f: print('NOT FOUND', text, [t for t, _ in nodes() if t][:40]); return
+    b = f[0]; x, y = (b[0]+b[2])//2, (b[1]+b[3])//2; sh(f'input swipe {x} {y} {x+dx} {y+dy} {ms}'); time.sleep(1.5); print('swipe', text)
 def back(): sh('input keyevent 4'); time.sleep(1)
 def start(w): sh(f'am start -n {PKG}/.MainActivity'); time.sleep(w)
 print('Android', sh('getprop ro.build.version.release').strip(), sh('dumpsys package com.google.android.webview | grep versionName | head -1').strip())
@@ -40,8 +48,14 @@ tap('Students'); shot('students'); tap('Nur Aisyah'); shot('profile'); tap('Send
 tap('Last 3 months'); tap('Preview report', wait=4); shot('preview')
 tap('Share', last=True, wait=4); shot('sharesheet'); back(); shot('after-share'); back(); back()
 tap('Call', wait=4); shot('dialer'); start(2)
-tap('Record payment'); shot('pay'); back(); back()
-tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); back(); back()
+tap('Record payment'); shot('pay')
+e = edits(); print('fields', len(e))
+poke(e[-2]); sh('input text 0'); time.sleep(1); shot('amount-keys'); back(); poke(edits()[-1]); sh('input text 2'); time.sleep(1); shot('credit-keys'); back(); shot('pay-filled')
+tap('Save payment'); shot('confirm-pay'); tap('Save', last=True, wait=2); shot('after-pay'); print('PROFILE', [t for t, _ in nodes() if t][:9])
+tap('Adjust credits'); [tap('Remove one credit', wait=0.6) for _ in range(5)]; shot('adjust'); tap('Cancel', last=True)
+tap('Edit'); swipe('Delete: slide right', dx=850); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
+tap('Today'); swipe('Cancel class: slide right', dx=850); shot('cancel-ask'); tap('Cancel class', last=True); shot('cancelled'); swipe('Undo cancel class', dx=-850); tap('Undo', last=True); shot('undone'); tap('Add student to this class'); shot('drawer'); back()
+tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); swipe('Hour', dy=-240, ms=900); shot('wheel'); tap('Done', last=True); shot('time-set'); back()
 sh('input swipe 500 1400 500 400 300'); time.sleep(1); shot('settings')
 tap('Check update', wait=6); shot('checked')
 tap('Google Sheet'); 
