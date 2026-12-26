@@ -38,7 +38,7 @@
   let S = blank();
   try { if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* unreadable file: start clean, the sheet refills it */ }
 
-  let index = null, sending = 0, failed = false, timer = null;
+  let unread = {}, index = null, sending = 0, failed = false, timer = null;
   const listeners = [];
   const changed = () => { index = null; listeners.forEach((f) => f()); };
   const persist = () => { const j = JSON.stringify(S); if (N) N.save(j); else localStorage.setItem('dojang', j); };
@@ -52,12 +52,24 @@
   const newId = (p) => p + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
 
   function toRow(t, r) { const o = {}; TABLES[t].cols.forEach((c) => { o[c[1]] = r[c[0]] == null ? '' : r[c[0]]; }); return o; }
+  /* The Sheet can hand a date over as text, a day number or a time stamp, depending on how its column is formatted. */
+  function isoDate(v) {
+    if (v == null || v === '') return '';
+    const s = String(v).trim();
+    let m = /^(\d{4}-\d\d-\d\d)T/.exec(s);
+    if (m) { const d = new Date(s); return isNaN(d) ? m[1] : iso(d); }
+    m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if (m) return m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); if (m) return m[3] + '-' + pad(+m[2]) + '-' + pad(+m[1]);
+    if (/^\d{5}(\.\d+)?$/.test(s)) { const d = new Date(1899, 11, 30); d.setDate(d.getDate() + Math.floor(+s)); return iso(d); }
+    return '';
+  }
   function fromRow(t, o) {
     const r = {};
     TABLES[t].cols.forEach((c) => {
       let v = o[c[1]];
       if (c[2] === 'num') v = Number(v) || 0;
       else if (c[2] === 'bool') v = v === true || String(v).toUpperCase() === 'TRUE';
+      else if (c[0] === 'date' || c[0] === 'joined') v = isoDate(v);
       else v = v == null ? '' : String(v).trim();
       r[c[0]] = v;
     });
@@ -85,9 +97,15 @@
       failed = false;
       S.queue = S.queue.filter((q) => q.n > upTo);
       const keep = S.queue.filter((q) => !q.del).map((q) => [q.t, S[q.t][q.id]]);
+      unread = {};
       NAMES.forEach((t) => {
         const next = {};
-        (data[TABLES[t].sheet] || []).forEach((o) => { const r = fromRow(t, o); if (r) next[r.id] = r; });
+        (data[TABLES[t].sheet] || []).forEach((o) => {
+          const r = fromRow(t, o), id = r ? r.id : String(o[TABLES[t].cols[0][1]] || '').trim();
+          if (r) next[id] = r;
+          /* a row that cannot be read never wipes what the phone has, and is never replaced by an Absent */
+          else if (id) { unread[t + id] = 1; if (S[t][id]) next[id] = S[t][id]; }
+        });
         S[t] = next;
       });
       keep.forEach((k) => { S[k[0]][k[1].id] = k[1]; });
@@ -176,7 +194,7 @@
         if (!ended(date, c) || endStamp(date, c) <= c.since || isCancelled(date, c.id)) continue;
         ms.forEach((m) => {
           const id = attId(date, c.id, m.student);
-          if (S.attendance[id] || (m.added && endStamp(date, c) <= m.added)) return;
+          if (S.attendance[id] || unread['attendance' + id] || (m.added && endStamp(date, c) <= m.added)) return;
           S.attendance[id] = { id: id, date: date, label: label(c), cls: c.id, student: m.student, present: false, used: 0 };
           enqueue('attendance', id); made++;
         });
