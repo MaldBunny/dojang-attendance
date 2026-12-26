@@ -250,7 +250,7 @@
       if (!s) { setTimeout(() => { if (top() === this) pop(); }, 0); return { tabs: [], items: [] }; }
       const c = S.credits(s.id), diff = st.delta, after = c + diff, u = S.paidUntil(s.id), k = u == null ? D.monthKey(D.today()) : u, stuck = after <= 0;
       const items = st.tab === 'att'
-        ? S.att(s.id).sort((a, b) => b.date.localeCompare(a.date) || b.label.localeCompare(a.label)).map((a) => ({ key: a.id, title: a.present ? 'Present' : 'Absent', sub: D.wdm(a.date), right: a.used ? '−' + a.used + word(a.used) : '', color: a.present ? INK : GREY, x: 0, trans: 'none', swipeBg: 'transparent', swipeFg: 'transparent' }))
+        ? S.att(s.id).sort((a, b) => b.date.localeCompare(a.date) || b.label.localeCompare(a.label)).map((a) => ({ key: a.id, title: S.statusOf(a), sub: D.wdm(a.date), right: a.used ? '−' + a.used + word(a.used) : '', color: a.present ? INK : GREY, x: 0, trans: 'none', swipeBg: 'transparent', swipeFg: 'transparent' }))
         : S.pays(s.id).sort(recent).map((p) => Object.assign({ title: D.dmy(p.date), sub: '', tag: p.type === 'Payment' ? '' : p.type, right: payRight(p), color: p.credits < 0 ? RED : GREEN }, swipe(this, p, s.name)));
       return {
         name: s.name, initials: initials(s.name), belt: beltText(s.belt), beltColor: beltColor(s.belt), back: pop,
@@ -339,9 +339,9 @@
     data() {
       const s = S.student(this.id), last = D.monthKey(D.today()), first = this.state.period ? last - 2 : last, M = (k) => D.MON[k % 12], Y = (k) => Math.floor(k / 12);
       const span = first === last ? M(last) + '_' + Y(last) : Y(first) === Y(last) ? M(first) + '-' + M(last) + '_' + Y(last) : M(first) + '_' + Y(first) + '-' + M(last) + '_' + Y(last);
-      const rows = S.att(s.id).filter((a) => { const k = D.monthKey(a.date); return k >= first && k <= last; }).sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
+      const rows = S.att(s.id).filter((a) => { const k = D.monthKey(a.date); return k >= first && k <= last && (a.present || S.isOver(a)); }).sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
       return { file: s.name.trim().replace(/\s+/g, '_').replace(/[^A-Za-z0-9_-]/g, '') + '_Attendance_' + span + '.pdf', name: s.name, credits: s.plan === 'Credits', generated: D.dmy(D.today()),
-        rows: rows.map((a) => ({ date: D.wdmy(a.date), present: a.present, credit: a.used ? '−' + a.used : '0' })) };
+        rows: rows.map((a) => ({ date: D.wdmy(a.date), status: S.statusOf(a), present: a.present, credit: a.used ? '−' + a.used : '' })) };
     }
     vals() {
       const st = this.state, d = this.data(), k = D.monthKey(D.today()), share = () => { if (N) N.share(JSON.stringify(this.data())); };

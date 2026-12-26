@@ -38,7 +38,7 @@
   let S = blank();
   try { if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* unreadable file: start clean, the sheet refills it */ }
 
-  let index = null, sending = 0, failed = false, timer = null;
+  let unread = {}, index = null, sending = 0, failed = false, timer = null;
   const listeners = [];
   const changed = () => { index = null; listeners.forEach((f) => f()); };
   const persist = () => { const j = JSON.stringify(S); if (N) N.save(j); else localStorage.setItem('dojang', j); };
@@ -52,12 +52,24 @@
   const newId = (p) => p + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
 
   function toRow(t, r) { const o = {}; TABLES[t].cols.forEach((c) => { o[c[1]] = r[c[0]] == null ? '' : r[c[0]]; }); return o; }
+  /* The Sheet can hand a date over as text, a day number or a time stamp, depending on how its column is formatted. */
+  function isoDate(v) {
+    if (v == null || v === '') return '';
+    const s = String(v).trim();
+    let m = /^(\d{4}-\d\d-\d\d)T/.exec(s);
+    if (m) { const d = new Date(s); return isNaN(d) ? m[1] : iso(d); }
+    m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if (m) return m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); if (m) return m[3] + '-' + pad(+m[2]) + '-' + pad(+m[1]);
+    if (/^\d{5}(\.\d+)?$/.test(s)) { const d = new Date(1899, 11, 30); d.setDate(d.getDate() + Math.floor(+s)); return iso(d); }
+    return '';
+  }
   function fromRow(t, o) {
     const r = {};
     TABLES[t].cols.forEach((c) => {
       let v = o[c[1]];
       if (c[2] === 'num') v = Number(v) || 0;
       else if (c[2] === 'bool') v = v === true || String(v).toUpperCase() === 'TRUE';
+      else if (c[0] === 'date' || c[0] === 'joined') v = isoDate(v);
       else v = v == null ? '' : String(v).trim();
       r[c[0]] = v;
     });
@@ -85,9 +97,15 @@
       failed = false;
       S.queue = S.queue.filter((q) => q.n > upTo);
       const keep = S.queue.filter((q) => !q.del).map((q) => [q.t, S[q.t][q.id]]);
+      unread = {};
       NAMES.forEach((t) => {
         const next = {};
-        (data[TABLES[t].sheet] || []).forEach((o) => { const r = fromRow(t, o); if (r) next[r.id] = r; });
+        (data[TABLES[t].sheet] || []).forEach((o) => {
+          const r = fromRow(t, o), id = r ? r.id : String(o[TABLES[t].cols[0][1]] || '').trim();
+          if (r) next[id] = r;
+          /* a row that cannot be read never wipes what the phone has, and is never replaced by an Absent */
+          else if (id) { unread[t + id] = 1; if (S[t][id]) next[id] = S[t][id]; }
+        });
         S[t] = next;
       });
       keep.forEach((k) => { S[k[0]][k[1].id] = k[1]; });
@@ -135,6 +153,7 @@
   const attId = (date, cid, sid) => date + '|' + cid + '|' + sid;
   const isCancelled = (date, cid) => !!S.cancelled[date + '|' + cid];
   const ended = (date, c) => { const e = c.end.split(':').map(Number), d = day(date); d.setHours(e[0], e[1], 0, 0); return now() >= d; };
+  const isOver = (a) => (S.classes[a.cls] ? ended(a.date, S.classes[a.cls]) : a.date <= today());
   const endStamp = (date, c) => date + ' ' + c.end.padStart(5, '0');
   /* classes at a venue on a date: the weekly ones, plus any older class that has records that day */
   function classesOn(date, venue) {
@@ -173,10 +192,10 @@
       while (d.getDay() !== want) d.setDate(d.getDate() + 1);
       for (; iso(d) <= t; d.setDate(d.getDate() + 7)) {
         const date = iso(d);
-        if (!ended(date, c) || endStamp(date, c) <= c.since || isCancelled(date, c.id)) continue;
+        if (!ended(date, c) || endStamp(date, c) <= c.since) continue;
         ms.forEach((m) => {
           const id = attId(date, c.id, m.student);
-          if (S.attendance[id] || (m.added && endStamp(date, c) <= m.added)) return;
+          if (S.attendance[id] || unread['attendance' + id] || (m.added && endStamp(date, c) <= m.added)) return;
           S.attendance[id] = { id: id, date: date, label: label(c), cls: c.id, student: m.student, present: false, used: 0 };
           enqueue('attendance', id); made++;
         });
@@ -192,16 +211,25 @@
     } else put('attendance', { id: id, date: date, label: a ? a.label : label(c), cls: c.id, student: s.id, present: true, used: s.plan === 'Credits' ? 1 : 0 });
     commit();
   }
+  /* Cancelling keeps one row per student with no credit used; together with the cancelled-class entry it reads as "Class Cancelled". */
+  const row = (date, c, sid, on, plan) => ({ id: attId(date, c.id, sid), date: date, label: label(c), cls: c.id, student: sid, present: on, used: on && plan === 'Credits' ? 1 : 0 });
   function cancelClass(date, c) {
-    const recs = (idx().byClassDate[date + '|' + c.id] || []).slice(), more = extras(date, c);
-    put('cancelled', { id: date + '|' + c.id, date: date, label: label(c), cls: c.id, ticked: recs.filter((a) => a.present || more.indexOf(a.student) >= 0).map((a) => (a.present ? '' : '~') + a.student).join(',') });
-    recs.forEach((a) => del('attendance', a.id));
+    const list = roster(date, c), on = list.filter((s) => { const a = S.attendance[attId(date, c.id, s.id)]; return a && a.present; });
+    put('cancelled', { id: date + '|' + c.id, date: date, label: label(c), cls: c.id, ticked: on.map((s) => s.id).join(',') });
+    list.forEach((s) => put('attendance', row(date, c, s.id, false)));
     commit();
   }
   function undoCancel(date, c) {
-    const x = S.cancelled[date + '|' + c.id];
+    const x = S.cancelled[date + '|' + c.id], was = {}, own = {};
+    (x && x.ticked ? x.ticked.split(',') : []).forEach((k) => { was[k.replace('~', '')] = k[0] !== '~'; });
+    if (c.active) members(c.id).forEach((m) => { own[m.student] = 1; });
+    const list = roster(date, c);
     del('cancelled', date + '|' + c.id);
-    (x && x.ticked ? x.ticked.split(',') : []).forEach((x) => { const on = x[0] !== '~', sid = x.replace('~', ''), s = student(sid); if (s) put('attendance', { id: attId(date, c.id, sid), date: date, label: label(c), cls: c.id, student: sid, present: on, used: on && s.plan === 'Credits' ? 1 : 0 }); });
+    list.forEach((s) => {
+      if (was[s.id]) put('attendance', row(date, c, s.id, true, s.plan));
+      else if (own[s.id] && !ended(date, c)) del('attendance', attId(date, c.id, s.id));
+      else put('attendance', row(date, c, s.id, false));
+    });
     settle(); commit();
   }
   const ledger = (sid, type, n) => put('payments', { id: newId('P'), date: today(), student: sid, type: type, provider: '', months: '', amount: 0, credits: n, method: '', at: stamp(now()) + ':' + pad(now().getSeconds()) });
@@ -247,7 +275,8 @@
     get s() { return S; }, student, students, credits, paidMonth, paidUntil, classes, classesOn, roster, members, label, isCancelled, ended, settle, tick, cancelClass, undoCancel,
     saveStudent, removeStudent, saveClass, removeClass, pay, monthText, parseMonth, sync, persist, put,
     /* not ticked only counts as Absent once the class is over */
-    att: (sid) => (idx().att[sid] || []).filter((a) => a.present || !S.classes[a.cls] || ended(a.date, S.classes[a.cls])),
+    att: (sid) => (idx().att[sid] || []).filter((a) => a.present || isOver(a) || isCancelled(a.date, a.cls)),
+    isOver, statusOf: (a) => (isCancelled(a.date, a.cls) ? 'Class Cancelled' : a.present ? 'Present' : 'Absent'),
     extras, setExtras, pays: (sid) => (idx().pays[sid] || []).slice(),
     present: (date, cid, sid) => { const a = S.attendance[attId(date, cid, sid)]; return !!(a && a.present); },
     adjust: (sid, n) => { ledger(sid, 'Manual adjustment', n); commit(); },
