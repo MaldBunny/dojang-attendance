@@ -205,6 +205,7 @@
     return made;
   }
   function tick(date, c, s) {
+    if (date > today()) return; /* attendance is for today and past dates only */
     const id = attId(date, c.id, s.id), a = S.attendance[id];
     if (a && a.present) {
       if (ended(date, c) || extras(date, c).indexOf(s.id) >= 0) put('attendance', Object.assign({}, a, { present: false, used: 0 })); else del('attendance', id);

@@ -33,7 +33,9 @@ s = tabs(load('Main'))
 s = rep(s, '<a href="Student.dc.html"', '<a ' + CLICK % 's.open')
 s = rep(s, '<div style="flex: none; padding: 8px 20px 10px; background: #F4F5F8">',
         '<sc-if value="{{empty}}"><div style="padding: 40px 12px; text-align: center; font-size: 14px; color: #5A6478">{{emptyText}}</div></sc-if>\n</div>\n<sc-if value="{{hasClass}}"><div style="flex: none; padding: 8px 20px 10px; background: #F4F5F8">')
+i = s.index('<sc-if value="{{canAdd}}"'); j = s.index('</sc-if>', i) + 9; ADD = s[i:j]; s = s[:i] + s[j:]
 s = rep(s, '</sc-for>\n</div>\n<sc-if value="{{empty}}">', '</sc-for>\n<sc-if value="{{empty}}">')
+s = rep(s, '{{emptyText}}</div></sc-if>\n', '{{emptyText}}</div></sc-if>\n' + ADD)
 s = rep(s, '<nav aria-label="Main"', '</sc-if>\n<nav aria-label="Main"')
 s = rep(s, '<button onClick="{{toggleVenue}}"', '<sc-if value="{{hasVenues}}"><button onClick="{{toggleVenue}}"')
 s = rep(s, '<path d="M6 9l6 6 6-6"></path></svg></button>\n</div>\n<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px">\n<button onClick="{{toggleCal}}"', '<path d="M6 9l6 6 6-6"></path></svg></button></sc-if>\n</div>\n<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px">\n<button onClick="{{toggleCal}}"')
@@ -54,11 +56,13 @@ s = rep(s, 'No students match "{{query}}".', '{{emptyText}}')
 T['Students'] = s
 
 # ---------- Add / edit student
+# slide to delete: turns from grey to dark as it slides (whiteboard.py reads this line too)
+DELETE_SLIDER = '<div style="flex: none; position: relative; height: 56px; border-radius: 28px; background: #E2E5EC; border: 1px solid #D5D9E2; box-sizing: border-box; overflow: hidden; user-select: none; touch-action: none"><div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{delW}}px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; pointer-events: none; color: #5A6478">Delete</div><div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{delFill}}px; background: {{delColor}}; border-radius: 28px; overflow: hidden; transition: {{delFillMove}}"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{delW}}px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; pointer-events: none; color: #FFFFFF">Delete</div></div><div role="slider" tabindex="0" aria-label="Delete: slide right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{delPct}}" onPointerDown="{{delDown}}" onPointerMove="{{delMove}}" onPointerUp="{{delUp}}" onPointerCancel="{{delCancel}}" onKeyDown="{{delKey}}" style="position: absolute; top: 3px; left: {{delX}}px; width: 48px; height: 48px; border-radius: 24px; background: {{delColor}}; box-shadow: 0 2px 6px rgba(27,42,74,0.25); display: flex; align-items: center; justify-content: center; cursor: grab; transition: {{delKnobMove}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></div></div>'
 s = load('AddStudent')
 s = rep(s, '<a href="{{backHref}}" aria-label="Go back"', '<a %s aria-label="Go back"' % (CLICK % 'back'))
 s = rep(s, '<a href="{{backHref}}" style="height: 52px', '<a %s style="height: 52px' % (CLICK % 'save'))
 s = rep(s, '</section>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top',
-        '</section>\n<sc-if value="{{canDelete}}"><button onClick="{{remove}}" style="flex: none; height: 44px; border: 0; background: transparent; color: #C8102E; font-size: 14px; font-weight: 600">Delete this student</button></sc-if>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top')
+        '</section>\n<sc-if value="{{canDelete}}">' + DELETE_SLIDER + '</sc-if>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top')
 s = rep(s, 'pattern="[0-9]*" maxLength="10"', 'pattern="[0-9]*"')  # a pasted +60 number must not be cut; the app limits it to 10 digits itself
 T['AddStudent'] = s
 
@@ -143,12 +147,13 @@ s = rep(s, 'href="AddStudent.dc.html"', CLICK % 'create')
 for w in ('start', 'end'):
     L = 'Start' if w == 'start' else 'End'
     s = rep(s, '<input value="{{t.%s}}" aria-label="%s time" style="width: 84px; height: 38px; box-sizing: border-box; border: 1px solid #D5D9E2; border-radius: 10px; padding: 0 8px;' % (w, L),
-        '<button onClick="{{t.pick%s}}" aria-label="%s time" style="width: 84px; height: 38px; box-sizing: border-box; border: 1px solid {{t.border}}; background: #FFFFFF; border-radius: 10px; padding: 0 4px;' % (L, L))
+        '<button onClick="{{t.pick%s}}" aria-label="%s time" style="width: 84px; height: 38px; box-sizing: border-box; border: 1px solid {{t.border%s}}; background: #FFFFFF; border-radius: 10px; padding: 0 4px;' % (L, L, L))
 s = re.sub(r'(<button onClick="\{\{t\.pickStart\}\}"[^>]*>)', r'\1{{t.start}}</button>', s)
 s = re.sub(r'(<button onClick="\{\{t\.pickEnd\}\}"[^>]*>)', r'\1{{t.end}}</button>', s)
 s = rep(s, 'No students yet. Tap "Add students".', 'No students yet')
-s = rep(s, '<button style="height: 44px; border: 0; background: transparent; color: #C8102E; font-size: 14px; font-weight: 600">Delete this class</button>', '<sc-if value="{{canDelete}}"><button onClick="{{remove}}" style="flex: none; height: 44px; border: 0; background: transparent; color: #C8102E; font-size: 14px; font-weight: 600">Delete this class</button></sc-if>')
+s = rep(s, '<button style="height: 44px; border: 0; background: transparent; color: #C8102E; font-size: 14px; font-weight: 600">Delete this class</button>', '<sc-if value="{{canDelete}}">' + DELETE_SLIDER + '</sc-if>')
 s = rep(s, 'max-height: 640px', 'height: 76%')
+s = rep(s, '<sc-if value="{{pickerOpen}}"', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'time_wheel.html')).read() + '<sc-if value="{{pickerOpen}}"')
 T['ClassSetup'] = s
 
 # ---------- Pop-ups, same look as the Cancel class pop-up
@@ -160,6 +165,9 @@ d = between(d, '<p style="margin: 8px 0 0;', '<div style="display: flex; gap: 10
   '''<div style="margin-top: 16px; background: #FFFFFF; border: 1px solid {{fieldBorder}}; border-radius: 14px; height: 52px; padding: 0 14px; display: flex; align-items: center"><input value="{{code}}" onChange="{{setCode}}" aria-label="Connection code" placeholder="Connection code" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 15px; color: #1B2A4A"></div>
 <sc-if value="{{error}}"><p style="margin: 8px 4px 0; font-size: 12px; color: #C8102E">{{error}}</p></sc-if>
 ''')
+PAY_ROWS = '''<div style="margin-top: 12px"><sc-for list="{{dlgRows}}" as="l" hint-placeholder-count="5"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F4; font-size: 14px; line-height: 1.4"><span style="flex: none; color: #5A6478">{{l.label}}</span><span style="min-width: 0; text-align: right; font-weight: 600">{{l.value}}</span></div></sc-for></div>
+'''
+T['PayConfirm'] = between(between(T['Dialog'], '<div style="width: 44px; height: 44px; border-radius: 22px;', '<h2 id="cc-title"'), '<p style="margin: 8px 0 0;', '<div style="display: flex; gap: 10px; margin-top: 20px">', PAY_ROWS)
 T['Connect'] = rep(d, '<button onClick="{{dlgYes}}"', '<button onClick="{{dlgYes}}" disabled="{{busy}}"')
 
 # ---------- Opening screen (plays once)

@@ -2,7 +2,6 @@ package com.dojang.attendance
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.TimePickerDialog
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -128,13 +127,6 @@ class MainActivity : Activity() {
         @JavascriptInterface fun sync(ops: String) {
             net.execute {
                 try { js("onSync", true, sheet.send(JSONArray(ops))) } catch (_: Exception) { js("onSync", false, "") }
-            }
-        }
-
-        @JavascriptInterface fun pickTime(time: String) {
-            val p = time.split(":")
-            runOnUiThread {
-                TimePickerDialog(this@MainActivity, R.style.Picker, { _, h, m -> js("onTime", "%02d:%02d".format(java.util.Locale.ROOT, h, m)) }, p[0].toInt(), p[1].toInt(), false).show()
             }
         }
 
