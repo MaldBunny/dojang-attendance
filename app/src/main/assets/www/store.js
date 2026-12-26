@@ -153,6 +153,7 @@
   const attId = (date, cid, sid) => date + '|' + cid + '|' + sid;
   const isCancelled = (date, cid) => !!S.cancelled[date + '|' + cid];
   const ended = (date, c) => { const e = c.end.split(':').map(Number), d = day(date); d.setHours(e[0], e[1], 0, 0); return now() >= d; };
+  const isOver = (a) => (S.classes[a.cls] ? ended(a.date, S.classes[a.cls]) : a.date <= today());
   const endStamp = (date, c) => date + ' ' + c.end.padStart(5, '0');
   /* classes at a venue on a date: the weekly ones, plus any older class that has records that day */
   function classesOn(date, venue) {
@@ -191,7 +192,7 @@
       while (d.getDay() !== want) d.setDate(d.getDate() + 1);
       for (; iso(d) <= t; d.setDate(d.getDate() + 7)) {
         const date = iso(d);
-        if (!ended(date, c) || endStamp(date, c) <= c.since || isCancelled(date, c.id)) continue;
+        if (!ended(date, c) || endStamp(date, c) <= c.since) continue;
         ms.forEach((m) => {
           const id = attId(date, c.id, m.student);
           if (S.attendance[id] || unread['attendance' + id] || (m.added && endStamp(date, c) <= m.added)) return;
@@ -210,16 +211,25 @@
     } else put('attendance', { id: id, date: date, label: a ? a.label : label(c), cls: c.id, student: s.id, present: true, used: s.plan === 'Credits' ? 1 : 0 });
     commit();
   }
+  /* Cancelling keeps one row per student with no credit used; together with the cancelled-class entry it reads as "Class Cancelled". */
+  const row = (date, c, sid, on, plan) => ({ id: attId(date, c.id, sid), date: date, label: label(c), cls: c.id, student: sid, present: on, used: on && plan === 'Credits' ? 1 : 0 });
   function cancelClass(date, c) {
-    const recs = (idx().byClassDate[date + '|' + c.id] || []).slice(), more = extras(date, c);
-    put('cancelled', { id: date + '|' + c.id, date: date, label: label(c), cls: c.id, ticked: recs.filter((a) => a.present || more.indexOf(a.student) >= 0).map((a) => (a.present ? '' : '~') + a.student).join(',') });
-    recs.forEach((a) => del('attendance', a.id));
+    const list = roster(date, c), on = list.filter((s) => { const a = S.attendance[attId(date, c.id, s.id)]; return a && a.present; });
+    put('cancelled', { id: date + '|' + c.id, date: date, label: label(c), cls: c.id, ticked: on.map((s) => s.id).join(',') });
+    list.forEach((s) => put('attendance', row(date, c, s.id, false)));
     commit();
   }
   function undoCancel(date, c) {
-    const x = S.cancelled[date + '|' + c.id];
+    const x = S.cancelled[date + '|' + c.id], was = {}, own = {};
+    (x && x.ticked ? x.ticked.split(',') : []).forEach((k) => { was[k.replace('~', '')] = k[0] !== '~'; });
+    if (c.active) members(c.id).forEach((m) => { own[m.student] = 1; });
+    const list = roster(date, c);
     del('cancelled', date + '|' + c.id);
-    (x && x.ticked ? x.ticked.split(',') : []).forEach((x) => { const on = x[0] !== '~', sid = x.replace('~', ''), s = student(sid); if (s) put('attendance', { id: attId(date, c.id, sid), date: date, label: label(c), cls: c.id, student: sid, present: on, used: on && s.plan === 'Credits' ? 1 : 0 }); });
+    list.forEach((s) => {
+      if (was[s.id]) put('attendance', row(date, c, s.id, true, s.plan));
+      else if (own[s.id] && !ended(date, c)) del('attendance', attId(date, c.id, s.id));
+      else put('attendance', row(date, c, s.id, false));
+    });
     settle(); commit();
   }
   const ledger = (sid, type, n) => put('payments', { id: newId('P'), date: today(), student: sid, type: type, provider: '', months: '', amount: 0, credits: n, method: '', at: stamp(now()) + ':' + pad(now().getSeconds()) });
@@ -265,7 +275,8 @@
     get s() { return S; }, student, students, credits, paidMonth, paidUntil, classes, classesOn, roster, members, label, isCancelled, ended, settle, tick, cancelClass, undoCancel,
     saveStudent, removeStudent, saveClass, removeClass, pay, monthText, parseMonth, sync, persist, put,
     /* not ticked only counts as Absent once the class is over */
-    att: (sid) => (idx().att[sid] || []).filter((a) => a.present || !S.classes[a.cls] || ended(a.date, S.classes[a.cls])),
+    att: (sid) => (idx().att[sid] || []).filter((a) => a.present || isOver(a) || isCancelled(a.date, a.cls)),
+    isOver, statusOf: (a) => (isCancelled(a.date, a.cls) ? 'Class Cancelled' : a.present ? 'Present' : 'Absent'),
     extras, setExtras, pays: (sid) => (idx().pays[sid] || []).slice(),
     present: (date, cid, sid) => { const a = S.attendance[attId(date, cid, sid)]; return !!(a && a.present); },
     adjust: (sid, n) => { ledger(sid, 'Manual adjustment', n); commit(); },

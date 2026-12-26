@@ -65,7 +65,7 @@ object Report {
                 val y = 167f + (k - n * ROWS) * 30f
                 val here = r.getBoolean("present")
                 text(r.getString("date"), LEFT + 8, y + 19f, 12.5f, regular, "#1B2A4A")
-                text(if (here) "Present" else "Absent", statusX, y + 19f, 12.5f, semi, if (here) "#1B2A4A" else "#5A6478")
+                text(r.getString("status"), statusX, y + 19f, 12.5f, semi, if (here) "#1B2A4A" else "#5A6478")
                 if (credits) text(r.getString("credit"), RIGHT - 8, y + 19f, 12.5f, regular, "#1B2A4A", true)
                 line(y + 29f, 1f, "#E2E5EC")
             }
