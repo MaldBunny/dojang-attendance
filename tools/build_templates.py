@@ -64,7 +64,6 @@ s = rep(s, '<a href="{{backHref}}" style="height: 52px', '<a %s style="height: 5
 s = rep(s, '</section>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top',
         '</section>\n<sc-if value="{{canDelete}}">' + DELETE_SLIDER + '</sc-if>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top')
 s = rep(s, 'pattern="[0-9]*" maxLength="12"', 'pattern="[0-9]*"')  # a pasted IC with dashes must not be cut either
-s = rep(s, 'maxLength="20" autoCapitalize', 'autoCapitalize')
 s = rep(s, 'pattern="[0-9]*" maxLength="10"', 'pattern="[0-9]*"')  # a pasted +60 number must not be cut; the app limits it to 10 digits itself
 T['AddStudent'] = s
 

@@ -256,7 +256,8 @@
         phone: st.phone, setPhone: (e) => { let d = e.target.value.replace(/\D/g, ''); if (d.length > 10 && d.indexOf('60') === 0) d = d.slice(2); this.set({ phone: d.replace(/^0+/, '').slice(0, 10) }); },
         ic: st.ic, icPart: icPart, icCount: st.ic.length + '/12', icBorder: icPart ? '#C8102E' : '#E2E5EC', icOpen: st.icOn, icMasked: !st.icOn, icMask: maskIc(st.ic), icEye: st.ic.length === 12, icAria: st.icOn ? 'Hide IC number' : 'Show IC number',
         toggleIc: () => { blur(); this.set({ icOn: !st.icOn }); }, setIc: (e) => this.set({ ic: e.target.value.replace(/\D/g, '').slice(0, 12) }),
-        tm: st.tm, setTm: (e) => this.set({ tm: e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20) }),
+        /* shown in capitals by its style: changing the text itself while the keyboard is typing makes some phones repeat letters */
+        tm: st.tm, setTm: (e) => this.set({ tm: e.target.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 20) }),
         belts: Object.keys(BELT).map((b) => { const on = st.belt === b; return { name: b, color: BELT[b], span: b === 'No belt' ? 'span 3' : 'auto', swatchStyle: b === 'No belt' ? 'dashed' : 'solid', on: on, border: on ? INK : '#D5D9E2', borderW: on ? '2px' : '1px', pick: () => this.set({ belt: on ? null : b }) }; }),
         canSave: ok, cannotSave: !ok, canDelete: edit,
         save: () => { if (!ok || this.done) return; this.done = true; const id = S.saveStudent(this.id, st); if (this.onSaved) this.onSaved(id); pop(); },

@@ -70,7 +70,7 @@ tap('Size140'); shot('req-edit'); tap('Completed'); tap('Save', last=True); has(
 tap('Add request'); tap('Belt'); tap('Save', last=True); back(); tap('Request'); shot('req-filter'); has('Belt', 'Request filter'); tap('Request')
 f = sh('run-as com.dojang.attendance cat files/data.json'); print('PASS' if len(f) > 1000 and '140826001234' not in f and '"ic":"IC1.' in f else 'FAIL', 'IC locked in the phone file')
 sh(f'am force-stop {PKG}'); start(6); tap('Students'); tap('Nur Aisyah'); has('140826••••••', 'IC still there after a restart'); tap('Show IC number'); has('140826001234', 'opens after a restart'); back()
-tap('Today'); swipe('Cancel class: slide right', dx=850); shot('cancel-ask'); tap('Cancel class', last=True); shot('cancelled'); swipe('Undo cancel class', dx=-850); tap('Undo', last=True); shot('undone'); tap('Add student to this class'); shot('drawer'); back()
+tap('Today'); tap('Filter by venue'); tap('Taman Desa Hall'); tap('Choose date'); tap('24 December'); shot('thursday'); swipe('Cancel class: slide right', dx=850); shot('cancel-ask'); tap('Cancel class', last=True); shot('cancelled'); swipe('Undo cancel class', dx=-850); tap('Undo', last=True); shot('undone'); tap('Add student to this class'); shot('drawer'); back()
 tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); swipe('Hour', dy=-240, ms=900); shot('wheel'); tap('Done', last=True); shot('time-set'); back()
 sh('input swipe 500 1400 500 400 300'); time.sleep(1); shot('settings')
 tap('Check update', wait=6); shot('checked')

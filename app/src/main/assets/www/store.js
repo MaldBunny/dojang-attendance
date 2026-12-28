@@ -258,7 +258,7 @@
   const ledger = (sid, type, n) => put('payments', { id: newId('P'), date: today(), student: sid, type: type, provider: '', months: '', amount: 0, credits: n, method: '', at: stamp(now()) + ':' + pad(now().getSeconds()) });
   function saveStudent(id, f) {
     const old = id && student(id);
-    const s = Object.assign({ id: id || newId('S'), joined: today(), active: true }, old || {}, { name: f.name.trim(), belt: f.belt || 'No belt', plan: f.plan, phone: f.phone, tm: f.tm || '', ic: f.ic || (old && old.ic === null ? null : '') });
+    const s = Object.assign({ id: id || newId('S'), joined: today(), active: true }, old || {}, { name: f.name.trim(), belt: f.belt || 'No belt', plan: f.plan, phone: f.phone, tm: (f.tm || '').toUpperCase(), ic: f.ic || (old && old.ic === null ? null : '') });
     put('students', s);
     if (!old && f.plan === 'Credits' && f.credits > 0) ledger(s.id, 'Starting credits', f.credits);
     if (old && old.plan === 'Credits' && f.plan === 'Monthly') { const c = credits(id); if (c) ledger(id, 'Switched to Monthly', -c); }
