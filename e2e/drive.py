@@ -53,14 +53,14 @@ e = edits(); print('fields', len(e))
 poke(e[-2]); sh('input text 0'); time.sleep(1); shot('amount-keys'); back(); poke(edits()[-1]); sh('input text 2'); time.sleep(1); shot('credit-keys'); back(); shot('pay-filled')
 tap('Save payment'); shot('confirm-pay'); tap('Save', last=True, wait=2); shot('after-pay'); print('PROFILE', [t for t, _ in nodes() if t][:9])
 tap('Adjust credits'); [tap('Remove one credit', wait=0.6) for _ in range(5)]; shot('adjust'); tap('Cancel', last=True)
-tap('Edit'); swipe('Delete: slide right', dx=850); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
+tap('Edit'); sh('input swipe 540 1500 540 500 400'); time.sleep(1.5); shot('edit-bottom'); swipe('Delete: slide right', dx=850); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
 # IC, TM and requests
 import json
 def texts(): return [t for t, _ in nodes() if t]
 def has(w, what): print('PASS' if any(w in t for t in texts()) else 'FAIL', what)
 tap('Edit'); e = edits(); print('form fields', len(e)); poke(e[2]); sh('input text 140826001234'); time.sleep(1); shot('ic-keys'); back(); poke(edits()[3]); sh('input text tm-012345'); time.sleep(1); shot('tm-keys'); back(); shot('ic-filled')
 tap('Save changes'); shot('ids'); has('140826••••••', 'last 6 hidden'); has('TM012345', 'TM saved')
-tap('Show IC number'); shot('ic-shown'); has('140826001234', 'eye shows all'); tap('Copy IC number', wait=0.4); shot('copied')
+tap('Show IC number'); shot('ic-shown'); has('140826001234', 'eye shows all'); tap('Copy IC number', wait=0.4); shot('copied'); tap('Copy TM number', wait=0.4); shot('tm-copied')
 tap('Edit'); shot('edit-hidden'); has('140826••••••', 'edit opens hidden'); back(); has('140826••••••', 'hidden again')
 tap('Add request'); shot('req'); tap('Uniform'); poke(edits()[-1]); sh('input text Size140'); time.sleep(1); shot('req-keys'); back(); 
 if not any('Save' == t for t in texts()): print('drawer closed by back')

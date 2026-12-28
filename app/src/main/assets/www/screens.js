@@ -270,7 +270,7 @@
 
   /* ---- Student profile ---- */
   class Student extends Screen {
-    constructor(id) { super('Student', { tab: 'att', adjustOpen: false, delta: 0, drag: null, icOn: false, copied: false, req: null }); this.id = id; }
+    constructor(id) { super('Student', { tab: 'att', adjustOpen: false, delta: 0, drag: null, icOn: false, copied: null, req: null }); this.id = id; }
     leave() { this.state.icOn = false; }
     dim() { return this.state.adjustOpen || !!this.state.req; }
     sheet() { return !!this.state.req; }
@@ -281,6 +281,7 @@
       const c = S.credits(s.id), diff = st.delta, after = c + diff, k = D.monthKey(D.today()), paid = S.paidMonth(s.id, k), low = diff <= -99;
       const R = st.req, must = !!R && R.item === 'Other', bad = !R || !R.item || (must && !R.detail.trim()), setR = (o) => { if (st.req) this.set({ req: Object.assign({}, st.req, o) }); };
       const opt = (label, on, pick) => ({ label: label, on: on, pick: pick, border: on ? INK : '#D5D9E2', borderW: on ? '2px' : '1px' });
+      const copy = (f) => { if (N) N.copy(s[f]); this.set({ copied: f }); clearTimeout(this.ct); this.ct = setTimeout(() => this.set({ copied: null }), 1500); };
       const reqs = st.tab === 'req' ? S.requests(s.id) : [], stateColor = { Pending: RED, Completed: GREEN, Cancelled: GREY };
       const items = st.tab === 'req' ? [] : st.tab === 'att'
         ? S.att(s.id).sort((a, b) => b.date.localeCompare(a.date) || b.label.localeCompare(a.label)).map((a) => ({ key: a.id, title: S.statusOf(a), sub: D.wdm(a.date), right: a.used ? '−' + a.used + word(a.used) : '', color: a.present ? INK : GREY, x: 0, trans: 'none', swipeBg: 'transparent', swipeFg: 'transparent' }))
@@ -295,7 +296,7 @@
         items: items, noItems: st.tab !== 'req' && !items.length,
         hasIds: !!(s.ic || s.tm), hasIc: !!s.ic, hasTm: !!s.tm, tmLine: s.ic ? '1px solid #E2E5EC' : '0', tmText: s.tm || '', icText: !s.ic ? '' : st.icOn ? s.ic : maskIc(s.ic),
         icHidden: !st.icOn, icShown: st.icOn, icAria: st.icOn ? 'Hide IC number' : 'Show IC number', toggleIc: () => this.set({ icOn: !st.icOn }),
-        copied: st.copied, notCopied: !st.copied, copyIc: () => { if (N) N.copy(s.ic); this.set({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.set({ copied: false }), 1500); },
+        copied: st.copied === 'ic', notCopied: st.copied !== 'ic', tmCopied: st.copied === 'tm', tmNotCopied: st.copied !== 'tm', copyIc: () => copy('ic'), copyTm: () => copy('tm'),
         isReq: st.tab === 'req', noReqs: !reqs.length,
         requests: reqs.map((q) => ({ key: q.id, title: q.item, sub: (q.detail ? q.detail + ' · ' : '') + D.dmy(q.date), status: q.status, color: stateColor[q.status], open: () => this.set({ req: { id: q.id, item: q.item, detail: q.detail, status: q.status } }) })),
         addReq: () => this.set({ req: { id: null, item: null, detail: '', status: 'Pending' }, drag: null }), closeReq: () => { blur(); this.set({ req: null }); },
