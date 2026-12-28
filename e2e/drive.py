@@ -53,9 +53,10 @@ e = edits(); print('fields', len(e))
 poke(e[-2]); sh('input text 0'); time.sleep(1); shot('amount-keys'); back(); poke(edits()[-1]); sh('input text 2'); time.sleep(1); shot('credit-keys'); back(); shot('pay-filled')
 tap('Save payment'); shot('confirm-pay'); tap('Save', last=True, wait=2); shot('after-pay'); print('PROFILE', [t for t, _ in nodes() if t][:9])
 tap('Adjust credits'); [tap('Remove one credit', wait=0.6) for _ in range(5)]; shot('adjust'); tap('Cancel', last=True)
-tap('Edit'); sh('input swipe 540 1500 540 500 400'); time.sleep(1.5); shot('edit-bottom'); swipe('Delete: slide right', dx=850); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
+tap('Edit'); sh('input swipe 540 1500 540 500 400'); time.sleep(1.5); shot('edit-bottom'); print('slider at', [b for t, b in nodes() if 'Delete: slide' in t]); W, H = map(int, re.search(r'(\d+)x(\d+)', sh('wm size')).groups()); y = int(H * (0.8 if sh('getprop ro.build.version.sdk').strip() == '26' else 0.829)); sh(f'input swipe 122 {y} 1000 {y} 700'); time.sleep(1.5); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
 # IC, TM and requests
 import json
+tap('Nur Aisyah')
 def texts(): return [t for t, _ in nodes() if t]
 def has(w, what): print('PASS' if any(w in t for t in texts()) else 'FAIL', what)
 tap('Edit'); e = edits(); print('form fields', len(e)); poke(e[2]); sh('input text 140826001234'); time.sleep(1); shot('ic-keys'); back(); poke(edits()[3]); sh('input text tm-012345'); time.sleep(1); shot('tm-keys'); back(); shot('ic-filled')
