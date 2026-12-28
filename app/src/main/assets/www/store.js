@@ -24,24 +24,31 @@
 
   /* Sheet tab -> [field on the phone, column heading, kind] */
   const TABLES = {
-    students: { sheet: 'Students', cols: [['id', 'Student ID'], ['name', 'Name'], ['belt', 'Belt'], ['plan', 'Plan'], ['phone', 'Phone'], ['joined', 'Joined'], ['active', 'Active', 'bool']] },
+    students: { sheet: 'Students', cols: [['id', 'Student ID'], ['name', 'Name'], ['belt', 'Belt'], ['plan', 'Plan'], ['phone', 'Phone'], ['joined', 'Joined'], ['active', 'Active', 'bool'], ['ic', 'IC No.', 'opt'], ['tm', 'TM No.', 'opt']] },
     classes: { sheet: 'Classes', cols: [['id', 'Class ID'], ['venue', 'Venue'], ['day', 'Day'], ['start', 'Start'], ['end', 'End'], ['since', 'Since'], ['active', 'Active', 'bool']] },
     members: { sheet: 'Class students', cols: [['id', 'ID'], ['cls', 'Class ID'], ['student', 'Student ID'], ['added', 'Added']] },
     attendance: { sheet: 'Attendance', cols: [['id', 'ID'], ['date', 'Date'], ['label', 'Class'], ['cls', 'Class ID'], ['student', 'Student ID'], ['present', 'Present', 'bool'], ['used', 'Credits used', 'num']] },
     cancelled: { sheet: 'Cancelled classes', cols: [['id', 'ID'], ['date', 'Date'], ['label', 'Class'], ['cls', 'Class ID'], ['ticked', 'Ticked before']] },
-    payments: { sheet: 'Payments', cols: [['id', 'ID'], ['date', 'Date'], ['student', 'Student ID'], ['type', 'Type'], ['provider', 'Bank or e-wallet'], ['months', 'Month covered'], ['amount', 'Amount (RM)', 'num'], ['credits', 'Credits added', 'num'], ['method', 'Method'], ['at', 'Recorded at']] }
+    payments: { sheet: 'Payments', cols: [['id', 'ID'], ['date', 'Date'], ['student', 'Student ID'], ['type', 'Type'], ['provider', 'Bank or e-wallet'], ['months', 'Month covered'], ['amount', 'Amount (RM)', 'num'], ['credits', 'Credits added', 'num'], ['method', 'Method'], ['at', 'Recorded at']] },
+    requests: { sheet: 'Requests', cols: [['id', 'ID'], ['date', 'Date'], ['student', 'Student ID'], ['item', 'Item'], ['detail', 'Details'], ['status', 'Status'], ['at', 'Recorded at']] }
   };
+  const ITEMS = ['Uniform', 'Belt', 'Guards', 'Other'], STATES = ['Pending', 'Completed', 'Cancelled'];
   const NAMES = Object.keys(TABLES);
   const blank = () => { const s = { queue: [], lastSync: null, venue: null }; NAMES.forEach((t) => { s[t] = {}; }); return s; };
 
   const raw = N ? N.load() : localStorage.getItem('dojang');
+  /* IC numbers are kept locked in the phone's own file too. ic: '' = none, digits = known, null = not known here */
+  const locked = {};
+  const hide = (v) => (!v || !N ? v : locked[v] || (locked[v] = N.hide(v)));
+  const show = (v) => { if (!v || !N) return v; const p = N.unhide(v); if (!/^\d{12}$/.test(p || '')) return null; locked[p] = v; return p; };
   let S = blank();
-  try { if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* unreadable file: start clean, the sheet refills it */ }
+  try { if (raw) S = Object.assign(S, JSON.parse(raw)); Object.values(S.students).forEach((s) => { s.ic = s.ic === undefined ? null : show(s.ic); }); } catch (e) { /* unreadable file: start clean, the sheet refills it */ }
 
-  let unread = {}, index = null, sending = 0, failed = false, timer = null;
+  let unread = {}, index = null, sending = 0, failed = false, oldScript = false, timer = null;
+  const relocked = {};
   const listeners = [];
   const changed = () => { index = null; listeners.forEach((f) => f()); };
-  const persist = () => { const j = JSON.stringify(S); if (N) N.save(j); else localStorage.setItem('dojang', j); };
+  const persist = () => { const j = JSON.stringify(S, (k, v) => (k === 'ic' ? hide(v) : v)); if (N) N.save(j); else localStorage.setItem('dojang', j); };
   function enqueue(t, id, del) {
     S.queue = S.queue.filter((q) => !(q.t === t && q.id === id && q.n > sending));
     S.queue.push({ n: (S.seq = (S.seq || 0) + 1), t: t, id: id, del: !!del });
@@ -51,7 +58,7 @@
   function commit() { persist(); changed(); clearTimeout(timer); timer = setTimeout(sync, 1200); }
   const newId = (p) => p + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
 
-  function toRow(t, r) { const o = {}; TABLES[t].cols.forEach((c) => { o[c[1]] = r[c[0]] == null ? '' : r[c[0]]; }); return o; }
+  function toRow(t, r) { const o = {}; TABLES[t].cols.forEach((c) => { if (c[2] === 'opt' && r[c[0]] == null) return; o[c[1]] = r[c[0]] == null ? '' : r[c[0]]; }); return o; } /* an IC this phone doesn't know is left as it is in the Sheet */
   /* The Sheet can hand a date over as text, a day number or a time stamp, depending on how its column is formatted. */
   function isoDate(v) {
     if (v == null || v === '') return '';
@@ -67,15 +74,17 @@
     const r = {};
     TABLES[t].cols.forEach((c) => {
       let v = o[c[1]];
+      if (c[2] === 'opt') { r[c[0]] = v == null ? null : String(v).trim(); return; }
       if (c[2] === 'num') v = Number(v) || 0;
       else if (c[2] === 'bool') v = v === true || String(v).toUpperCase() === 'TRUE';
       else if (c[0] === 'date' || c[0] === 'joined') v = isoDate(v);
       else v = v == null ? '' : String(v).trim();
       r[c[0]] = v;
     });
-    if (t === 'students') { r.plan = r.plan === 'Monthly' ? 'Monthly' : 'Credits'; r.phone = r.phone.replace(/\D/g, '').replace(/^60(?=\d{8})/, '').replace(/^0+/, ''); if (!r.name) return null; }
+    if (t === 'students') { r.plan = r.plan === 'Monthly' ? 'Monthly' : 'Credits'; r.phone = r.phone.replace(/\D/g, '').replace(/^60(?=\d{8})/, '').replace(/^0+/, ''); if (r.tm) r.tm = r.tm.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20); if (!r.name) return null; }
+    if (t === 'requests') { if (STATES.indexOf(r.status) < 0) r.status = 'Pending'; if (ITEMS.indexOf(r.item) < 0) r.item = 'Other'; }
     if (t === 'classes' && (!/^\d{1,2}:\d\d$/.test(r.start) || !/^\d{1,2}:\d\d$/.test(r.end) || WK.indexOf(r.day) < 0)) return null;
-    if ((t === 'attendance' || t === 'payments' || t === 'cancelled') && !/^\d{4}-\d\d-\d\d/.test(r.date)) return null;
+    if ((t === 'attendance' || t === 'payments' || t === 'cancelled' || t === 'requests') && !/^\d{4}-\d\d-\d\d/.test(r.date)) return null;
     return r.id ? r : null;
   }
 
@@ -91,18 +100,29 @@
   }
   window.onSync = function (ok, text) {
     const upTo = sending; sending = 0;
-    let data = null;
-    try { const r = JSON.parse(text); if (ok && r.ok) data = r.data; } catch (e) { /* not our script's answer */ }
+    let data = null, v = 1;
+    try { const r = JSON.parse(text); if (ok && r.ok) { data = r.data; v = r.v || 1; } } catch (e) { /* not our script's answer */ }
     if (data) {
       failed = false;
-      S.queue = S.queue.filter((q) => q.n > upTo);
+      /* a Sheet script from before IC, TM and requests can't store them: they stay on the phone, waiting */
+      oldScript = v < 2;
+      const waits = (q) => oldScript && !q.del && (q.t === 'requests' || (q.t === 'students' && S.students[q.id] && (S.students[q.id].ic || S.students[q.id].tm)));
+      S.queue = S.queue.filter((q) => q.n > upTo || waits(q));
       const keep = S.queue.filter((q) => !q.del).map((q) => [q.t, S[q.t][q.id]]);
       unread = {};
+      const again = [];
       NAMES.forEach((t) => {
+        if (!data[TABLES[t].sheet]) return;
         const next = {};
         (data[TABLES[t].sheet] || []).forEach((o) => {
           const r = fromRow(t, o), id = r ? r.id : String(o[TABLES[t].cols[0][1]] || '').trim();
           if (r) next[id] = r;
+          if (r && t === 'students') {
+            const had = S.students[id] || {};
+            if (oldScript) { r.ic = had.ic === undefined ? null : had.ic; r.tm = had.tm; }
+            else if (o['IC typed']) again.push(id); /* typed into the Sheet by hand: send it back locked */
+            else if (r.ic === null && had.ic && !relocked[id]) { r.ic = had.ic; relocked[id] = 1; again.push(id); }
+          }
           /* a row that cannot be read never wipes what the phone has, and is never replaced by an Absent */
           else if (id) { unread[t + id] = 1; if (S[t][id]) next[id] = S[t][id]; }
         });
@@ -110,19 +130,20 @@
       });
       keep.forEach((k) => { S[k[0]][k[1].id] = k[1]; });
       S.queue.filter((q) => q.del).forEach((q) => { delete S[q.t][q.id]; });
+      again.forEach((id) => { if (!S.queue.some((q) => q.t === 'students' && q.id === id)) enqueue('students', id); });
       S.lastSync = stamp(now());
       index = null; settle();
     } else failed = true;
     persist(); changed();
     clearTimeout(timer);
-    if (S.queue.length || failed) timer = setTimeout(sync, failed ? 60000 : 1200);
+    if (failed || S.queue.some((q) => q.n > upTo)) timer = setTimeout(sync, failed ? 60000 : 1200);
     if (window.onSyncDone) window.onSyncDone(!!data);
   };
 
   /* ---- Lookups ---- */
   function idx() {
     if (index) return index;
-    const x = { bought: {}, used: {}, months: {}, members: {}, pays: {}, att: {}, byClassDate: {} };
+    const x = { reqs: {}, bought: {}, used: {}, months: {}, members: {}, pays: {}, att: {}, byClassDate: {} };
     for (const id in S.payments) {
       const p = S.payments[id];
       x.bought[p.student] = (x.bought[p.student] || 0) + p.credits;
@@ -135,6 +156,7 @@
       (x.att[a.student] = x.att[a.student] || []).push(a);
       const k = a.date + '|' + a.cls; (x.byClassDate[k] = x.byClassDate[k] || []).push(a);
     }
+    for (const id in S.requests) { const q = S.requests[id]; (x.reqs[q.student] = x.reqs[q.student] || []).push(q); }
     for (const id in S.members) { const m = S.members[id]; (x.members[m.cls] = x.members[m.cls] || []).push(m); }
     return (index = x);
   }
@@ -236,7 +258,7 @@
   const ledger = (sid, type, n) => put('payments', { id: newId('P'), date: today(), student: sid, type: type, provider: '', months: '', amount: 0, credits: n, method: '', at: stamp(now()) + ':' + pad(now().getSeconds()) });
   function saveStudent(id, f) {
     const old = id && student(id);
-    const s = Object.assign({ id: id || newId('S'), joined: today(), active: true }, old || {}, { name: f.name.trim(), belt: f.belt || 'No belt', plan: f.plan, phone: f.phone });
+    const s = Object.assign({ id: id || newId('S'), joined: today(), active: true }, old || {}, { name: f.name.trim(), belt: f.belt || 'No belt', plan: f.plan, phone: f.phone, tm: f.tm || '', ic: f.ic || (old && old.ic === null ? null : '') });
     put('students', s);
     if (!old && f.plan === 'Credits' && f.credits > 0) ledger(s.id, 'Starting credits', f.credits);
     if (old && old.plan === 'Credits' && f.plan === 'Monthly') { const c = credits(id); if (c) ledger(id, 'Switched to Monthly', -c); }
@@ -246,7 +268,14 @@
   function removeStudent(id) {
     settle();
     Object.values(S.members).filter((m) => m.student === id).forEach((m) => del('members', m.id));
-    put('students', Object.assign({}, student(id), { active: false }));
+    put('students', Object.assign({}, student(id), { active: false, ic: '' })); /* the IC is erased, the rest stays as history */
+    commit();
+  }
+  /* Pending first, then the newest */
+  const requests = (sid) => (idx().reqs[sid] || []).slice().sort((a, b) => (b.status === 'Pending') - (a.status === 'Pending') || b.date.localeCompare(a.date) || String(b.at).localeCompare(String(a.at)) || b.id.localeCompare(a.id));
+  function saveRequest(id, sid, f) {
+    const old = id && S.requests[id], detail = f.detail.trim().replace(/^[=+\-@'\s]+/, '');
+    put('requests', Object.assign({ id: id || newId('R'), date: today(), student: sid, at: stamp(now()) + ':' + pad(now().getSeconds()) }, old || {}, { item: f.item, detail: detail, status: f.status }));
     commit();
   }
   function saveClass(id, f) {
@@ -281,6 +310,7 @@
     extras, setExtras, pays: (sid) => (idx().pays[sid] || []).slice(),
     present: (date, cid, sid) => { const a = S.attendance[attId(date, cid, sid)]; return !!(a && a.present); },
     adjust: (sid, n) => { ledger(sid, 'Manual adjustment', n); commit(); },
+    requests, saveRequest, ITEMS, STATES, waitingFor: (sid) => requests(sid).filter((q) => q.status === 'Pending').map((q) => q.item), oldScript: () => oldScript,
     removePayment: (id) => { del('payments', id); commit(); },
     allPays: () => Object.values(S.payments),
     connected: () => !!(N && N.connected()), syncing: () => !!sending, failed: () => failed,

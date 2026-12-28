@@ -34,7 +34,7 @@
   let stack = [], layer = null;
   const top = () => stack[stack.length - 1];
   function mount(s) { s.el = document.createElement('div'); s.el.className = 'screen'; appEl.appendChild(s.el); }
-  function show() { stack.forEach((s) => s.el.classList.toggle('on', s === top())); Object.values(roots).forEach((s) => { if (s !== top()) s.el.classList.remove('on'); }); draw(); }
+  function show() { stack.forEach((s) => { if (s !== top() && s.leave) s.leave(); s.el.classList.toggle('on', s === top()); }); Object.values(roots).forEach((s) => { if (s !== top()) s.el.classList.remove('on'); }); draw(); }
   function draw() {
     const s = top(); if (!s) return;
     render(s.el, s.tpl, Object.assign({ nav: nav }, s.vals()));
@@ -200,18 +200,20 @@
     constructor() { super('Students', { filter: null, query: '', lowFirst: false }); }
     vals() {
       const st = this.state, nowK = D.monthKey(D.today()), all = S.students(), q = st.query.trim().toLowerCase();
-      const list = all.filter((s) => (!st.filter || s.plan === st.filter) && (!q || s.name.toLowerCase().indexOf(q) >= 0));
+      const list = all.filter((s) => (!st.filter || (st.filter === 'Request' ? S.waitingFor(s.id).length > 0 : s.plan === st.filter)) && (!q || s.name.toLowerCase().indexOf(q) >= 0));
       if (st.filter === 'Credits' && st.lowFirst) list.sort((a, b) => S.credits(a.id) - S.credits(b.id) || a.name.localeCompare(b.name));
       return {
         rows: list.map((s) => {
-          const r = { key: s.id, name: s.name, initials: initials(s.name), belt: beltText(s.belt), beltColor: beltColor(s.belt), plan: s.plan, open: () => push(new Student(s.id)) };
+          const r = { key: s.id, name: s.name, initials: initials(s.name), belt: beltText(s.belt), beltColor: beltColor(s.belt), plan: s.plan, smallSize: '11px', smallWeight: 500, smallGap: '1px', open: () => push(new Student(s.id)) };
+          /* waiting for: the first two items, then how many more */
+          if (st.filter === 'Request') { const w = S.waitingFor(s.id); return Object.assign(r, { dir: 'column', bigSize: '13px', big: w[0], small: w.length > 2 ? w[1] + ' +' + (w.length - 2) : w[1] || '', color: INK, smallColor: INK, smallSize: '13px', smallWeight: 700, smallGap: '3px' }); }
           if (s.plan === 'Credits') { const c = S.credits(s.id); return Object.assign(r, { dir: 'column', big: num(c), bigSize: '17px', small: word(c).trim(), smallColor: GREY, color: creditColor(c) }); }
           const paid = S.paidMonth(s.id, nowK);
           return Object.assign(r, { dir: 'column', bigSize: '14px', big: D.MON[nowK % 12] + (paid ? ' paid' : ' not paid'), small: '', color: paid ? INK : RED, smallColor: GREY });
         }),
-        filters: [['Monthly', 'Monthly'], ['Credits', 'Credit']].map((d) => { const on = st.filter === d[0]; return { label: d[1], on: on, pick: () => this.set({ filter: on ? null : d[0], lowFirst: false }), bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D9E2' }; }),
+        filters: [['Monthly', 'Monthly'], ['Credits', 'Credit'], ['Request', 'Request']].map((d) => { const on = st.filter === d[0]; return { label: d[1], on: on, pick: () => this.set({ filter: on ? null : d[0], lowFirst: false }), bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D9E2' }; }),
         query: st.query, setQuery: (e) => this.set({ query: e.target.value }), empty: list.length === 0,
-        emptyText: !all.length ? 'No students yet' : q ? 'No students match "' + st.query.trim() + '".' : 'No students',
+        emptyText: !all.length ? 'No students yet' : q ? 'No students match "' + st.query.trim() + '".' : st.filter === 'Request' ? 'No pending requests' : 'No students',
         showSort: st.filter === 'Credits', sortLabel: st.lowFirst ? 'Lowest credits' : 'A to Z', sortAria: st.lowFirst ? 'Sorted by lowest credits. Tap to sort A to Z' : 'Sorted A to Z. Tap to sort by lowest credits',
         toggleSort: () => this.set({ lowFirst: !st.lowFirst }), add: () => push(new StudentForm(null))
       };
@@ -231,16 +233,18 @@
       delKey: (e) => { if (e.key === 'Enter') screen.askDelete(); }
     };
   }
+  /* the last 6 digits stay hidden */
+  const maskIc = (ic) => ic.slice(0, 6) + '••••••';
   class StudentForm extends Screen {
     constructor(id, onSaved) {
       const s = id && S.student(id);
-      super('AddStudent', s ? { name: s.name, plan: s.plan, credits: 0, phone: s.phone, belt: s.belt, confirm: false } : { name: '', plan: null, credits: 0, phone: '', belt: null, confirm: false });
+      super('AddStudent', s ? { name: s.name, plan: s.plan, credits: 0, phone: s.phone, belt: s.belt, confirm: false, ic: s.ic || '', tm: s.tm || '', icOn: !s.ic } : { name: '', plan: null, credits: 0, phone: '', belt: null, confirm: false, ic: '', tm: '', icOn: true });
       this.id = id; this.onSaved = onSaved;
     }
     dim() { return this.state.confirm; }
     closeOne() { if (this.state.confirm) { this.set({ confirm: false }); return true; } return false; }
     vals() {
-      const MAX = 40, st = this.state, edit = !!this.id, name = st.name.trim(), old = edit ? S.student(this.id) : null, left = edit ? S.credits(this.id) : 0, full = st.name.length >= MAX, ok = !!name && !!st.plan;
+      const MAX = 40, st = this.state, edit = !!this.id, name = st.name.trim(), old = edit ? S.student(this.id) : null, left = edit ? S.credits(this.id) : 0, full = st.name.length >= MAX, icPart = st.ic.length > 0 && st.ic.length < 12, ok = !!name && !!st.plan && !icPart;
       return Object.assign({
         name: st.name, nameMax: MAX, nameCount: st.name.length + '/' + MAX, countColor: full ? '#C8102E' : '#8A93A6', nameBorder: full ? '#C8102E' : '#E2E5EC',
         setName: (e) => this.set({ name: e.target.value.replace(/[^A-Za-z ]/g, '').replace(/ {2,}/g, ' ').replace(/^ /, '').slice(0, MAX) }),
@@ -250,6 +254,9 @@
         keepCredits: () => this.set({ confirm: false }), switchMonthly: () => this.set({ confirm: false, plan: 'Monthly' }),
         creditsText: st.credits ? String(st.credits) : '', setCredits: (e) => this.set({ credits: typedCredits(e) }), creditDown: () => this.set({ credits: Math.max(0, st.credits - 1) }), creditUp: () => this.set({ credits: Math.min(99, st.credits + 1) }),
         phone: st.phone, setPhone: (e) => { let d = e.target.value.replace(/\D/g, ''); if (d.length > 10 && d.indexOf('60') === 0) d = d.slice(2); this.set({ phone: d.replace(/^0+/, '').slice(0, 10) }); },
+        ic: st.ic, icPart: icPart, icCount: st.ic.length + '/12', icBorder: icPart ? '#C8102E' : '#E2E5EC', icOpen: st.icOn, icMasked: !st.icOn, icMask: maskIc(st.ic), icEye: st.ic.length === 12, icAria: st.icOn ? 'Hide IC number' : 'Show IC number',
+        toggleIc: () => { blur(); this.set({ icOn: !st.icOn }); }, setIc: (e) => this.set({ ic: e.target.value.replace(/\D/g, '').slice(0, 12) }),
+        tm: st.tm, setTm: (e) => this.set({ tm: e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20) }),
         belts: Object.keys(BELT).map((b) => { const on = st.belt === b; return { name: b, color: BELT[b], span: b === 'No belt' ? 'span 3' : 'auto', swatchStyle: b === 'No belt' ? 'dashed' : 'solid', on: on, border: on ? INK : '#D5D9E2', borderW: on ? '2px' : '1px', pick: () => this.set({ belt: on ? null : b }) }; }),
         canSave: ok, cannotSave: !ok, canDelete: edit,
         save: () => { if (!ok || this.done) return; this.done = true; const id = S.saveStudent(this.id, st); if (this.onSaved) this.onSaved(id); pop(); },
@@ -263,14 +270,19 @@
 
   /* ---- Student profile ---- */
   class Student extends Screen {
-    constructor(id) { super('Student', { tab: 'att', adjustOpen: false, delta: 0, drag: null }); this.id = id; }
-    dim() { return this.state.adjustOpen; }
-    closeOne() { if (this.state.adjustOpen) { this.set({ adjustOpen: false }); return true; } return false; }
+    constructor(id) { super('Student', { tab: 'att', adjustOpen: false, delta: 0, drag: null, icOn: false, copied: false, req: null }); this.id = id; }
+    leave() { this.state.icOn = false; }
+    dim() { return this.state.adjustOpen || !!this.state.req; }
+    sheet() { return !!this.state.req; }
+    closeOne() { if (this.state.req) { this.set({ req: null }); return true; } if (this.state.adjustOpen) { this.set({ adjustOpen: false }); return true; } return false; }
     vals() {
       const st = this.state, s = S.student(this.id);
       if (!s) { setTimeout(() => { if (top() === this) pop(); }, 0); return { tabs: [], items: [] }; }
       const c = S.credits(s.id), diff = st.delta, after = c + diff, k = D.monthKey(D.today()), paid = S.paidMonth(s.id, k), low = diff <= -99;
-      const items = st.tab === 'att'
+      const R = st.req, must = !!R && R.item === 'Other', bad = !R || !R.item || (must && !R.detail.trim()), setR = (o) => { if (st.req) this.set({ req: Object.assign({}, st.req, o) }); };
+      const opt = (label, on, pick) => ({ label: label, on: on, pick: pick, border: on ? INK : '#D5D9E2', borderW: on ? '2px' : '1px' });
+      const reqs = st.tab === 'req' ? S.requests(s.id) : [], stateColor = { Pending: RED, Completed: GREEN, Cancelled: GREY };
+      const items = st.tab === 'req' ? [] : st.tab === 'att'
         ? S.att(s.id).sort((a, b) => b.date.localeCompare(a.date) || b.label.localeCompare(a.label)).map((a) => ({ key: a.id, title: S.statusOf(a), sub: D.wdm(a.date), right: a.used ? '−' + a.used + word(a.used) : '', color: a.present ? INK : GREY, x: 0, trans: 'none', swipeBg: 'transparent', swipeFg: 'transparent' }))
         : [].concat(...S.pays(s.id).sort(recent).map((p) => payLines(p).map((l) => Object.assign({ title: D.dmy(p.date), sub: '', tag: p.type === 'Payment' ? '' : p.type, color: p.credits < 0 ? RED : GREEN }, swipe(this, p, s.name), l))));
       return {
@@ -279,8 +291,19 @@
         isCredits: s.plan === 'Credits', isMonthly: s.plan === 'Monthly', credits: num(c), creditColor: creditColor(c),
         monthLabel: paid ? 'Paid' : 'Not paid', monthLabelColor: paid ? GREY : RED, monthValue: S.monthText(k), monthColor: paid ? INK : RED,
         hasPhone: !!s.phone, noPhone: !s.phone, phoneText: phoneText(s.phone), call: () => { if (N) N.dial('+60' + s.phone); },
-        tabs: [['att', 'Attendance'], ['pay', 'Payments']].map((d) => ({ label: d[1], on: st.tab === d[0], pick: () => this.set({ tab: d[0], drag: null }), bg: st.tab === d[0] ? '#FFFFFF' : 'transparent', weight: st.tab === d[0] ? '600' : '500' })),
-        items: items, noItems: !items.length, noItemsText: st.tab === 'att' ? 'No attendance yet' : 'No payments yet',
+        tabs: [['att', 'Attendance'], ['pay', 'Payments'], ['req', 'Requests']].map((d) => ({ label: d[1], on: st.tab === d[0], pick: () => this.set({ tab: d[0], drag: null }), bg: st.tab === d[0] ? '#FFFFFF' : 'transparent', weight: st.tab === d[0] ? '600' : '500' })),
+        items: items, noItems: st.tab !== 'req' && !items.length,
+        hasIds: !!(s.ic || s.tm), hasIc: !!s.ic, hasTm: !!s.tm, tmLine: s.ic ? '1px solid #E2E5EC' : '0', tmText: s.tm || '', icText: !s.ic ? '' : st.icOn ? s.ic : maskIc(s.ic),
+        icHidden: !st.icOn, icShown: st.icOn, icAria: st.icOn ? 'Hide IC number' : 'Show IC number', toggleIc: () => this.set({ icOn: !st.icOn }),
+        copied: st.copied, notCopied: !st.copied, copyIc: () => { if (N) N.copy(s.ic); this.set({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.set({ copied: false }), 1500); },
+        isReq: st.tab === 'req', noReqs: !reqs.length,
+        requests: reqs.map((q) => ({ key: q.id, title: q.item, sub: (q.detail ? q.detail + ' · ' : '') + D.dmy(q.date), status: q.status, color: stateColor[q.status], open: () => this.set({ req: { id: q.id, item: q.item, detail: q.detail, status: q.status } }) })),
+        addReq: () => this.set({ req: { id: null, item: null, detail: '', status: 'Pending' }, drag: null }), closeReq: () => { blur(); this.set({ req: null }); },
+        reqOpen: !!R, reqEditing: !!R && !!R.id, reqAria: R && R.id ? 'Edit request' : 'Add request', reqMust: must, reqDetail: R ? R.detail : '', reqCount: (R ? R.detail.length : 0) + '/30',
+        reqItems: S.ITEMS.map((n) => opt(n, !!R && R.item === n, () => setR({ item: n }))), reqStates: S.STATES.map((n) => opt(n, !!R && R.status === n, () => setR({ status: n }))),
+        setReqDetail: (e) => setR({ detail: e.target.value.slice(0, 30) }), reqBad: bad, reqSaveBg: bad ? '#E2E5EC' : '#C8102E', reqSaveFg: bad ? '#8A93A6' : '#FFFFFF',
+        saveReq: () => { if (bad || !st.req) return; blur(); Object.assign(st, { req: null, tab: 'req' }); S.saveRequest(R.id, s.id, R); },
+ noItemsText: st.tab === 'att' ? 'No attendance yet' : 'No payments yet',
         adjustOpen: st.adjustOpen, after: num(after), deltaText: diff > 0 ? '+' + diff : num(diff), deltaLabel: Math.abs(diff) === 1 ? 'credit' : 'credits',
         openAdjust: () => this.set({ adjustOpen: true, delta: 0 }), closeAdjust: () => this.set({ adjustOpen: false }),
         adjDown: () => this.set({ delta: Math.max(-99, diff - 1) }), adjUp: () => this.set({ delta: Math.min(99, diff + 1) }),
@@ -390,7 +413,7 @@
   class Settings extends Screen {
     constructor() { super('Settings', { spin: 0 }); }
     vals() {
-      const st = this.state, all = S.classes(), con = S.connected(), bad = con && (S.failed() || !S.s.lastSync), last = S.s.lastSync;
+      const st = this.state, all = S.classes(), con = S.connected(), bad = con && (S.failed() || S.oldScript() || !S.s.lastSync), last = S.s.lastSync;
       const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       const L = { idle: ['Check update', ''], checking: ['Checking', ''], latest: ['Check update', 'You have the latest version'], found: ['Update', 'Version ' + upd.version + ' is ready'], loading: ['Updating', 'Downloading ' + upd.text + '%'], ready: ['Install', 'Tap Install to finish'], error: ['Check update', upd.text || 'No internet'] }[upd.state];
       const hot = upd.state === 'found' || upd.state === 'ready', busy = upd.state === 'checking' || upd.state === 'loading';
@@ -459,7 +482,7 @@
 
   /* ---- Start ---- */
   S.onChange(() => { if (top()) draw(); });
-  window.onAppResume = function () { S.begin(); if (roots.Main) roots.Main.enter(); if (top()) draw(); if (!splashEl.firstChild) S.sync(); };
+  window.onAppResume = function () { S.begin(); if (top() && top().leave) top().leave(); if (roots.Main) roots.Main.enter(); if (top()) draw(); if (!splashEl.firstChild) S.sync(); };
   setInterval(() => { S.begin(); const e = document.activeElement; if (top() && !(e && e.tagName === 'INPUT') && !(top().state.drag)) draw(); }, 60000);
   window.addEventListener('resize', () => { if (top()) draw(); });
   const css = document.createElement('style'); css.textContent = window.SPLASH_CSS; document.head.appendChild(css);

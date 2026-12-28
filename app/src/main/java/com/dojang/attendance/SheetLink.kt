@@ -15,6 +15,8 @@ import java.net.URL
 class SheetLink(ctx: Context) {
     private val prefs = ctx.getSharedPreferences("sheet", Context.MODE_PRIVATE)
     @Volatile private var trial: Pair<String, String>? = null
+    /** Opens the IC numbers. Handed over by the Sheet's script at each sync, and never saved on the phone. */
+    @Volatile private var icKey: ByteArray? = null
 
     private fun saved(): Pair<String, String>? {
         val u = prefs.getString("url", null) ?: return null
@@ -27,6 +29,7 @@ class SheetLink(ctx: Context) {
     fun tryCode(code: String): Boolean {
         val m = Regex("""(https://script\.google\.com/macros/s/[\w-]+/exec)#(\w{32,})""").find(code.trim()) ?: return false
         trial = m.groupValues[1] to m.groupValues[2]
+        icKey = null
         return true
     }
 
@@ -36,9 +39,20 @@ class SheetLink(ctx: Context) {
         trial = null
     }
 
-    fun drop() { trial = null }
+    fun drop() { trial = null; icKey = null }
 
     fun send(ops: JSONArray): String {
+        if (icKey == null && IcRows.needKey(ops)) learn(JSONObject(post(JSONArray())))
+        IcRows.lock(ops, icKey)
+        val answer = JSONObject(post(ops))
+        learn(answer)
+        IcRows.open(answer, icKey)
+        return answer.toString()
+    }
+
+    private fun learn(answer: JSONObject) { IcLock.key(answer.optString("icKey"))?.let { icKey = it }; answer.remove("icKey") }
+
+    private fun post(ops: JSONArray): String {
         val (address, key) = trial ?: saved() ?: throw IOException("Not connected")
         val body = JSONObject().put("key", key).put("ops", ops).toString().toByteArray()
         var c = open(address)

@@ -54,6 +54,21 @@ poke(e[-2]); sh('input text 0'); time.sleep(1); shot('amount-keys'); back(); pok
 tap('Save payment'); shot('confirm-pay'); tap('Save', last=True, wait=2); shot('after-pay'); print('PROFILE', [t for t, _ in nodes() if t][:9])
 tap('Adjust credits'); [tap('Remove one credit', wait=0.6) for _ in range(5)]; shot('adjust'); tap('Cancel', last=True)
 tap('Edit'); swipe('Delete: slide right', dx=850); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
+# IC, TM and requests
+import json
+def texts(): return [t for t, _ in nodes() if t]
+def has(w, what): print('PASS' if any(w in t for t in texts()) else 'FAIL', what)
+tap('Edit'); e = edits(); print('form fields', len(e)); poke(e[2]); sh('input text 140826001234'); time.sleep(1); shot('ic-keys'); back(); poke(edits()[3]); sh('input text tm-012345'); time.sleep(1); shot('tm-keys'); back(); shot('ic-filled')
+tap('Save changes'); shot('ids'); has('140826••••••', 'last 6 hidden'); has('TM012345', 'TM saved')
+tap('Show IC number'); shot('ic-shown'); has('140826001234', 'eye shows all'); tap('Copy IC number', wait=0.4); shot('copied')
+tap('Edit'); shot('edit-hidden'); has('140826••••••', 'edit opens hidden'); back(); has('140826••••••', 'hidden again')
+tap('Add request'); shot('req'); tap('Uniform'); poke(edits()[-1]); sh('input text Size140'); time.sleep(1); shot('req-keys'); back(); 
+if not any('Save' == t for t in texts()): print('drawer closed by back')
+tap('Save', last=True); shot('req-saved'); has('Pending', 'request Pending')
+tap('Size140'); shot('req-edit'); tap('Completed'); tap('Save', last=True); has('Completed', 'request Completed'); shot('req-done')
+tap('Add request'); tap('Belt'); tap('Save', last=True); back(); tap('Request'); shot('req-filter'); has('Belt', 'Request filter'); tap('Request')
+f = sh('run-as com.dojang.attendance cat files/data.json'); print('PASS' if len(f) > 1000 and '140826001234' not in f and '"ic":"IC1.' in f else 'FAIL', 'IC locked in the phone file')
+sh(f'am force-stop {PKG}'); start(6); tap('Students'); tap('Nur Aisyah'); has('140826••••••', 'IC still there after a restart'); tap('Show IC number'); has('140826001234', 'opens after a restart'); back()
 tap('Today'); swipe('Cancel class: slide right', dx=850); shot('cancel-ask'); tap('Cancel class', last=True); shot('cancelled'); swipe('Undo cancel class', dx=-850); tap('Undo', last=True); shot('undone'); tap('Add student to this class'); shot('drawer'); back()
 tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); swipe('Hour', dy=-240, ms=900); shot('wheel'); tap('Done', last=True); shot('time-set'); back()
 sh('input swipe 500 1400 500 400 300'); time.sleep(1); shot('settings')
