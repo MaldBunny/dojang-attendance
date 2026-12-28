@@ -2,11 +2,14 @@ package com.dojang.attendance
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
@@ -24,6 +27,7 @@ import java.util.concurrent.Executors
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var sheet: SheetLink
+    private lateinit var phoneKey: PhoneKey
     private val work = Executors.newSingleThreadExecutor()
     private val net = Executors.newSingleThreadExecutor()
     @Volatile private var release: Updater.Release? = null
@@ -33,6 +37,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sheet = SheetLink(this)
+        phoneKey = PhoneKey(this)
         web = WebView(this)
         web.setBackgroundColor(Color.BLACK)
         web.overScrollMode = View.OVER_SCROLL_NEVER
@@ -127,6 +132,18 @@ class MainActivity : Activity() {
         @JavascriptInterface fun sync(ops: String) {
             net.execute {
                 try { js("onSync", true, sheet.send(JSONArray(ops))) } catch (_: Exception) { js("onSync", false, "") }
+            }
+        }
+
+        @JavascriptInterface fun hide(ic: String): String = phoneKey.hide(ic)
+        @JavascriptInterface fun unhide(text: String): String = phoneKey.unhide(text)
+
+        /** Marked private, so Android doesn't show the number in its "copied" pop-up. */
+        @JavascriptInterface fun copy(text: String) {
+            runOnUiThread {
+                val clip = ClipData.newPlainText("", text)
+                clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+                getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
             }
         }
 

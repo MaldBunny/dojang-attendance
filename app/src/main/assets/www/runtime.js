@@ -27,6 +27,12 @@
     el.__h[type] = null;
     el.addEventListener(type, (e) => { const f = el.__h[type]; if (typeof f === 'function') f(e); });
   }
+  /* Old web engines repeat letters when the text is changed while the keyboard is still building a word,
+     so there the clean-up waits until the word is finished. */
+  function words(el) {
+    el.addEventListener('compositionstart', () => { el.__typing = true; });
+    el.addEventListener('compositionend', () => { el.__typing = false; const f = el.__h && el.__h.input; if (typeof f === 'function') f({ target: el }); });
+  }
   const BOOL = { disabled: 1 };
   function attrs(el, tpl, scope) {
     for (const a of tpl.attributes) {
@@ -40,7 +46,7 @@
       const m = WHOLE.exec(a.value);
       const v = m ? look(m[1], scope) : fill(a.value, scope);
       if (BOOL[n]) { const on = m ? !!v : true; if (el[n] !== on) el[n] = on; continue; }
-      if (n === 'value' && el.tagName === 'INPUT') { const s = v == null ? '' : String(v); if (el.value !== s) el.value = s; continue; }
+      if (n === 'value' && el.tagName === 'INPUT') { if (el.__typing) continue; const s = v == null ? '' : String(v); if (el.value !== s) el.value = s; continue; }
       const s = v == null ? '' : String(v);
       if ((OLD && n === 'style') || el.getAttribute(n) !== s) el.setAttribute(n, s);
     }
@@ -76,6 +82,7 @@
       else {
         n = w.t.nodeType === 3 ? document.createTextNode('') : document.createElementNS(w.t.namespaceURI, w.t.localName);
         n.__k = w.k;
+        if (OLD && w.t.localName === 'input') words(n);
       }
       while (at && at !== n && !keys.has(at.__k)) { const next = at.nextSibling; have.delete(at.__k); at.remove(); at = next; }
       if (n === at) at = at.nextSibling; else parent.insertBefore(n, at);

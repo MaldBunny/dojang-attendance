@@ -63,6 +63,7 @@ s = rep(s, '<a href="{{backHref}}" aria-label="Go back"', '<a %s aria-label="Go 
 s = rep(s, '<a href="{{backHref}}" style="height: 52px', '<a %s style="height: 52px' % (CLICK % 'save'))
 s = rep(s, '</section>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top',
         '</section>\n<sc-if value="{{canDelete}}">' + DELETE_SLIDER + '</sc-if>\n</div>\n\n<div style="padding: 10px 16px 16px; background: #FFFFFF; border-top')
+s = rep(s, 'pattern="[0-9]*" maxLength="12"', 'pattern="[0-9]*"')  # a pasted IC with dashes must not be cut either
 s = rep(s, 'pattern="[0-9]*" maxLength="10"', 'pattern="[0-9]*"')  # a pasted +60 number must not be cut; the app limits it to 10 digits itself
 T['AddStudent'] = s
 
@@ -84,7 +85,9 @@ EV = 'onPointerDown="{{%s.down}}" onPointerMove="{{%s.move}}" onPointerUp="{{%s.
 a = '<div style="flex: none; height: 52px; box-sizing: border-box; background: #FFFFFF;'
 s = rep(s, a, SW1 % ('12px', 'i', 'i') + '<div ' + EV % (('i',) * 4) + 'style="position: relative; touch-action: pan-y; transform: translateX({{i.x}}px); transition: {{i.trans}}; height: 52px; box-sizing: border-box; background: #FFFFFF;')
 s = rep(s, '{{i.right}}</span>\n</div>\n</sc-for>', '{{i.right}}</span>\n</div></div>\n</sc-for>')
-s = rep(s, '</sc-for>\n</div>\n<sc-if value="{{adjustOpen}}"', '</sc-for>\n<sc-if value="{{noItems}}"><div style="padding: 28px 12px; text-align: center; font-size: 14px; color: #5A6478">{{noItemsText}}</div></sc-if>\n</div>\n<sc-if value="{{adjustOpen}}"')
+s = rep(s, '</sc-for>\n<sc-if value="{{isReq}}"', '</sc-for>\n<sc-if value="{{noItems}}"><div style="padding: 28px 12px; text-align: center; font-size: 14px; color: #5A6478">{{noItemsText}}</div></sc-if>\n<sc-if value="{{isReq}}"')
+s = rep(s, 'padding: 40px 0; text-align: center; font-size: 14px; color: #5A6478">No requests yet', 'padding: 28px 12px; text-align: center; font-size: 14px; color: #5A6478">No requests yet')
+s = rep(s, 'border-radius: 22px 22px 0 0; display: flex; flex-direction: column', 'border-radius: 22px 22px 0 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column')
 T['Student'] = s
 
 # ---------- Record payment
