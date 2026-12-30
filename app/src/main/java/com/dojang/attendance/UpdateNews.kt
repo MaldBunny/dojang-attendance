@@ -46,7 +46,7 @@ object UpdateNews {
         val open = Intent(ctx, MainActivity::class.java).putExtra(OPEN, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val tap = PendingIntent.getActivity(ctx, 1, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         ctx.getSystemService(NotificationManager::class.java).notify(1, NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notify).setColor(0xFF000000.toInt()).setLargeIcon(android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.ic_notify_large)).setContentTitle("Dojang $version is ready").setContentText("Tap to update").setContentIntent(tap).setAutoCancel(true).build())
+            .setSmallIcon(R.drawable.ic_notify).setColor(0xFF000000.toInt()).setLargeIcon(android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.ic_notify_large)).setContentTitle("New update is ready").setContentText("Tap to get version $version").setContentIntent(tap).setAutoCancel(true).build())
     }
 }
 

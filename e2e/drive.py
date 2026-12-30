@@ -93,7 +93,7 @@ if os.environ.get('UPDATE'):
 sh(f'am force-stop {PKG}'); start(6); shot('reopened')
 # a real notification through Firebase
 def push(v): return subprocess.run([sys.executable, 'tools/notify.py', 'updates-test', v], capture_output=True, text=True).stdout.strip()
-def shade(): return re.findall(r'(Dojang [0-9.]+ is ready)', sh('dumpsys notification --noredact'))
+def shade(): return re.findall(r'(Tap to get version [0-9.]+)', sh('dumpsys notification --noredact'))
 sh('input keyevent 3'); time.sleep(2); print(push('0.8.0')); got = False
 for k in range(12):
     print(push('9.9.9')); time.sleep(12)
@@ -101,10 +101,10 @@ for k in range(12):
 print('PASS' if got else 'FAIL', 'notification arrived with the app in the background', set(shade()))
 sh('cmd statusbar expand-notifications'); time.sleep(3); shot('notification')
 if got:
-    tap('is ready', wait=6); shot('from-notification'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings')
+    tap('New update is ready', wait=6); shot('from-notification'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings')
 sh('input keyevent 3'); time.sleep(1); sh('am kill ' + PKG); time.sleep(3); print('running', bool(sh('pidof ' + PKG).strip()))
 if got:
-    push('9.9.8'); time.sleep(15); print('PASS' if 'Dojang 9.9.8 is ready' in shade() else 'FAIL', 'arrives with the app closed'); sh('cmd statusbar expand-notifications'); time.sleep(2); tap('is ready', wait=9); shot('cold-from-notification'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings from closed')
+    push('9.9.8'); time.sleep(15); print('PASS' if 'Tap to get version 9.9.8' in shade() else 'FAIL', 'arrives with the app closed'); sh('cmd statusbar expand-notifications'); time.sleep(2); tap('New update is ready', wait=9); shot('cold-from-notification'); time.sleep(4); shot('cold-settled'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings from closed')
 log = adb('logcat', '-d').stdout.decode(errors='replace')
 open(f'{OUT}/log.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium.*(CONSOLE|ERROR)|AndroidRuntime|FATAL|dojang', l))[-60000:])
 print('CRASH' if re.search(r'Process: com.dojang', log) else 'no crash')
