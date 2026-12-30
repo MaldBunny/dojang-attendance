@@ -27,6 +27,7 @@ jobs:
         env: { APP_VERSION_NAME: 0.9.0, APP_VERSION_CODE: 900, FIREBASE_APP: '${{ secrets.FIREBASE_APP }}' }
         run: |
           mkdir -p out
+          if [ ${{ matrix.api }} = 34 ]; then sed -i -E 's/(-webkit-)?backdrop-filter:[^;"\\]*;?//g' app/src/main/assets/www/templates.js; grep -c backdrop-filter app/src/main/assets/www/templates.js || true; fi
           gradle testDebugUnitTest assembleDebug 2>&1 | tee out/build.txt; exit ${PIPESTATUS[0]}
       - name: Let the virtual phone use hardware speed
         run: |
