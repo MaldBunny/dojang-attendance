@@ -199,7 +199,7 @@
         sliderLabel: off ? 'Class cancelled · slide back to undo' : 'Cancel Class', sliderAria: off ? 'Undo cancel class: slide left' : 'Cancel class: slide right', isCancelled: off, notCancelled: !off,
         knobDown: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (z) { /* no capture */ } this.set({ drag: { start: e.clientX, from: rest, x: rest } }); },
         knobMove: (e) => { const d = this.state.drag; if (d) this.set({ drag: Object.assign({}, d, { x: Math.max(0, Math.min(MAX, d.from + e.clientX - d.start)) }) }); },
-        knobUp: () => { const d = this.state.drag; if (d) settle(d.x); },
+        knobUp: (e) => { const d = this.state.drag; if (d) settle(e && e.type === 'pointerup' ? Math.max(0, Math.min(MAX, d.from + e.clientX - d.start)) : d.x); }, /* where the finger lifted, so a quick swipe counts too */
         knobKey: (e) => { if (e.key === 'Enter') this.set({ confirm: off ? 'undo' : 'cancel' }); },
         confirmOpen: !!st.confirm, dlgCancel: dc, dlgUndo: !dc,
         dlgTitle: dc ? (isToday ? 'Cancel today’s class?' : 'Cancel this class?') : 'Undo cancellation?',
@@ -246,7 +246,7 @@
       delW: END + 54, delFill: dx + 54, delX: 3 + dx, delPct: Math.round(dx / END * 100), delColor: greyToDark(dx / END), delFillMove: st.drag ? 'none' : 'width 0.2s ease', delKnobMove: st.drag ? 'none' : 'left 0.2s ease',
       delDown: (e) => { blur(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (z) { /* no capture */ } screen.set({ drag: { start: e.clientX, x: 0 } }); },
       delMove: (e) => { const d = st.drag; if (d) screen.set({ drag: { start: d.start, x: Math.max(0, Math.min(END, e.clientX - d.start)) } }); },
-      delUp: () => { const d = st.drag; if (!d) return; st.drag = null; if (d.x >= END * 0.9) screen.askDelete(); else screen.set({}); }, delCancel: () => screen.set({ drag: null }),
+      delUp: (e) => { const d = st.drag; if (!d) return; st.drag = null; if (Math.max(d.x, e && e.type === 'pointerup' ? e.clientX - d.start : 0) >= END * 0.9) screen.askDelete(); else screen.set({}); }, delCancel: () => screen.set({ drag: null }),
       delKey: (e) => { if (e.key === 'Enter') screen.askDelete(); }
     };
   }

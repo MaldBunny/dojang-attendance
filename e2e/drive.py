@@ -43,7 +43,10 @@ adb('logcat', '-c')
 sh(f'am start -n {PKG}/.MainActivity')
 for k in range(9): shot('opening')
 time.sleep(5)
-if any(t.strip() == 'Allow' for t, _ in nodes()): shot('ask-notify'); tap('Allow'); print('PASS asks to allow notifications')
+new = int(sh('getprop ro.build.version.sdk').strip()) >= 33
+for k in range(8 if new else 0):
+    if any(t.strip() == 'Allow' for t, _ in nodes()): shot('ask-notify'); tap('Allow'); print('PASS asks to allow notifications'); break
+    time.sleep(2)
 shot('today')
 print('TODAY', [t for t, _ in nodes() if t][:14])
 tap('Students'); shot('students'); tap('Nur Aisyah'); shot('profile'); tap('Send report'); shot('report')
@@ -72,7 +75,7 @@ tap('Size140'); shot('req-edit'); tap('Completed'); tap('Save', last=True); has(
 tap('Add request'); tap('Belt'); tap('Save', last=True); back(); tap('Request'); shot('req-filter'); has('Belt', 'Request filter'); tap('Request')
 f = sh('run-as com.dojang.attendance cat files/data.json'); print('PASS' if len(f) > 1000 and '140826001234' not in f and '"ic":"IC1.' in f else 'FAIL', 'IC locked in the phone file')
 sh(f'am force-stop {PKG}'); start(6); tap('Students'); tap('Nur Aisyah'); has('140826••••••', 'IC still there after a restart'); tap('Show IC number'); has('140826001234', 'opens after a restart'); back()
-tap('Today'); tap('Filter by venue'); tap('Taman Desa Hall'); tap('Choose date'); tap('24 December'); shot('thursday'); k = [b for t, b in nodes() if 'Cancel class: slide' in t]; T = [b for t, b in nodes() if t.strip() == 'Payments'][-1]; y = (T[1] + T[3]) // 2 - int(71 * 2.75); print('cancel knob', k, 'aim', y); sh(f'input swipe 130 {y} 1000 {y} 700'); time.sleep(1.5); shot('cancel-ask'); has('Keep class', 'cancel slider asks'); tap('Cancel class', last=True); shot('cancelled'); has('Undo cancel class', 'class cancelled')
+tap('Today'); tap('Filter by venue'); tap('Taman Desa Hall'); tap('Choose date'); tap('24 December'); shot('thursday'); k = [b for t, b in nodes() if 'Cancel class: slide' in t]; T = [b for t, b in nodes() if t.strip() == 'Payments'][-1]; y = (T[1] + T[3]) // 2 - int(71 * 2.75); print('cancel knob', k, 'aim', y); sh(f'input swipe 130 {y} 1000 {y} 250'); time.sleep(1.5); shot('cancel-ask'); has('Keep class', 'cancel slider asks'); tap('Cancel class', last=True); shot('cancelled'); has('Undo cancel class', 'class cancelled')
 sh(f'input swipe 950 {y} 80 {y} 700'); time.sleep(1.5); tap('Undo', last=True); shot('undone'); has('Cancel class: slide', 'cancel undone')
 tap('Add student to this class'); shot('drawer'); back()
 tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); swipe('Hour', dy=-240, ms=900); shot('wheel'); tap('Done', last=True); shot('time-set'); back()
@@ -101,4 +104,4 @@ if got:
     push('9.9.8'); time.sleep(15); print('PASS' if 'Dojang 9.9.8 is ready' in shade() else 'FAIL', 'arrives with the app closed'); sh('cmd statusbar expand-notifications'); time.sleep(2); tap('is ready', wait=9); shot('cold-from-notification'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings from closed')
 log = adb('logcat', '-d').stdout.decode(errors='replace')
 open(f'{OUT}/log.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium.*(CONSOLE|ERROR)|AndroidRuntime|FATAL|dojang', l))[-60000:])
-print('CRASH' if 'FATAL EXCEPTION' in log else 'no crash')
+print('CRASH' if re.search(r'Process: com.dojang', log) else 'no crash')
