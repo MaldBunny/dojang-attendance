@@ -30,6 +30,8 @@ jobs:
           gradle testDebugUnitTest assembleDebug 2>&1 | tee out/build.txt; exit ${PIPESTATUS[0]}
       - name: Let the virtual phone use hardware speed
         run: |
+          gradle --stop; pkill -f KotlinCompileDaemon || true; free -m
+          (while true; do echo "$(date +%T) free $(free -m | awk '/Mem/{print $7}') emulator $(pgrep -fc qemu-system) adb $(adb devices 2>/dev/null | grep -c 'device$')" >> out/health.txt; sleep 5; done) &
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
       - name: Use the app
@@ -52,6 +54,7 @@ jobs:
       - name: Keep the pictures
         if: always()
         run: |
+          sudo dmesg | grep -iE 'oom|killed|segfault' | tail -5 > out/dmesg.txt || true
           B=results-${{ matrix.api }}
           rm -rf /tmp/r && mkdir /tmp/r && cp -r out/. /tmp/r/ && cd /tmp/r
           git init -q -b $B && git config user.name bot && git config user.email bot@users.noreply.github.com
