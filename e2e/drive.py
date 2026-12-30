@@ -49,6 +49,8 @@ for k in range(8 if new else 0):
     time.sleep(2)
 shot('today')
 print('TODAY', [t for t, _ in nodes() if t][:14])
+if new:  # the first half passed already; start at Settings on a fresh phone
+    exec(compile('tap(' + chr(39) + 'Settings' + open(__file__).read().split('#TAIL' + chr(10))[1].split('Settings', 1)[1], 'tail', 'exec')); sys.exit()
 tap('Students'); shot('students'); tap('Nur Aisyah'); shot('profile'); tap('Send report'); shot('report')
 tap('Last 3 months'); tap('Preview report', wait=4); shot('preview')
 tap('Share', last=True, wait=4); shot('sharesheet'); back(); shot('after-share'); back(); back()
@@ -78,6 +80,7 @@ sh(f'am force-stop {PKG}'); start(6); tap('Students'); tap('Nur Aisyah'); has('1
 tap('Today'); tap('Filter by venue'); tap('Taman Desa Hall'); tap('Choose date'); tap('24 December'); shot('thursday'); k = [b for t, b in nodes() if 'Cancel class: slide' in t]; T = [b for t, b in nodes() if t.strip() == 'Payments'][-1]; y = (T[1] + T[3]) // 2 - int(71 * 2.75); print('cancel knob', k, 'aim', y); sh(f'input swipe 130 {y} 1000 {y} 250'); time.sleep(1.5); shot('cancel-ask'); has('Keep class', 'cancel slider asks'); tap('Cancel class', last=True); shot('cancelled'); has('Undo cancel class', 'class cancelled')
 sh(f'input swipe 950 {y} 80 {y} 700'); time.sleep(1.5); tap('Undo', last=True); shot('undone'); has('Cancel class: slide', 'cancel undone')
 tap('Add student to this class'); shot('drawer'); back()
+#TAIL
 tap('Settings'); tap('Taman Desa Hall'); shot('class'); tap('Start time'); shot('timepicker'); swipe('Hour', dy=-240, ms=900); shot('wheel'); tap('Done', last=True); shot('time-set'); back()
 sh('input swipe 500 1400 500 400 300'); time.sleep(1); shot('settings')
 tap('Check update', wait=6); shot('checked')
