@@ -42,7 +42,9 @@ print('Android', sh('getprop ro.build.version.release').strip(), sh('dumpsys pac
 adb('logcat', '-c')
 sh(f'am start -n {PKG}/.MainActivity')
 for k in range(9): shot('opening')
-time.sleep(5); shot('today')
+time.sleep(5)
+if any(t.strip() == 'Allow' for t, _ in nodes()): shot('ask-notify'); tap('Allow'); print('PASS asks to allow notifications')
+shot('today')
 print('TODAY', [t for t, _ in nodes() if t][:14])
 tap('Students'); shot('students'); tap('Nur Aisyah'); shot('profile'); tap('Send report'); shot('report')
 tap('Last 3 months'); tap('Preview report', wait=4); shot('preview')
@@ -53,7 +55,7 @@ e = edits(); print('fields', len(e))
 poke(e[-2]); sh('input text 0'); time.sleep(1); shot('amount-keys'); back(); poke(edits()[-1]); sh('input text 2'); time.sleep(1); shot('credit-keys'); back(); shot('pay-filled')
 tap('Save payment'); shot('confirm-pay'); tap('Save', last=True, wait=2); shot('after-pay'); print('PROFILE', [t for t, _ in nodes() if t][:9])
 tap('Adjust credits'); [tap('Remove one credit', wait=0.6) for _ in range(5)]; shot('adjust'); tap('Cancel', last=True)
-tap('Edit'); sh('input swipe 540 1500 540 500 400'); time.sleep(1.5); shot('edit-bottom'); print('slider at', [b for t, b in nodes() if 'Delete: slide' in t]); W, H = map(int, re.search(r'(\d+)x(\d+)', sh('wm size')).groups()); y = int(H * (0.8 if sh('getprop ro.build.version.sdk').strip() == '26' else 0.829)); sh(f'input swipe 122 {y} 1000 {y} 700'); time.sleep(1.5); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
+tap('Edit'); sh('input swipe 540 1500 540 500 400'); time.sleep(1.5); shot('edit-bottom'); print('slider at', [b for t, b in nodes() if 'Delete: slide' in t]); y = [b for t, b in nodes() if t.strip() == 'Save changes'][-1][1] - 143; sh(f'input swipe 122 {y} 1000 {y} 700'); time.sleep(1.5); shot('delete-ask'); tap('Keep'); shot('delete-kept'); back(); back()
 # IC, TM and requests
 import json
 tap('Nur Aisyah')
@@ -81,6 +83,20 @@ if not [1 for t, _ in nodes() if t == 'Settings']: start(2)
 if os.environ.get('UPDATE'):
     sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); start(3); tap('Settings'); sh('input swipe 500 1400 500 400 300'); time.sleep(1); tap('Update', wait=3); shot('downloading'); time.sleep(20); shot('installer'); print('SCREEN', [t for t, _ in nodes() if t]); back()
 sh(f'am force-stop {PKG}'); start(6); shot('reopened')
+# a real notification through Firebase
+def push(v): return subprocess.run([sys.executable, 'tools/notify.py', 'updates-test', v], capture_output=True, text=True).stdout.strip()
+def shade(): return re.findall(r'(Dojang [0-9.]+ is ready)', sh('dumpsys notification --noredact'))
+sh('input keyevent 3'); time.sleep(2); print(push('0.8.0')); got = False
+for k in range(12):
+    print(push('9.9.9')); time.sleep(12)
+    if shade(): got = True; break
+print('PASS' if got else 'FAIL', 'notification arrived with the app in the background', set(shade()))
+sh('cmd statusbar expand-notifications'); time.sleep(3); shot('notification')
+if got:
+    tap('is ready', wait=6); shot('from-notification'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings')
+sh('input keyevent 3'); time.sleep(1); sh('am kill ' + PKG); time.sleep(3); print('running', bool(sh('pidof ' + PKG).strip()))
+if got:
+    push('9.9.8'); time.sleep(15); print('PASS' if 'Dojang 9.9.8 is ready' in shade() else 'FAIL', 'arrives with the app closed'); sh('cmd statusbar expand-notifications'); time.sleep(2); tap('is ready', wait=9); shot('cold-from-notification'); print('PASS' if any(t.startswith('Version') for t, _ in nodes()) else 'FAIL', 'tap opens Settings from closed')
 log = adb('logcat', '-d').stdout.decode(errors='replace')
 open(f'{OUT}/log.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium.*(CONSOLE|ERROR)|AndroidRuntime|FATAL|dojang', l))[-60000:])
 print('CRASH' if 'FATAL EXCEPTION' in log else 'no crash')

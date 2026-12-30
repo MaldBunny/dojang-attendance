@@ -17,8 +17,14 @@ jobs:
         with: { java-version: '17', distribution: 'temurin' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.5' }
+      - name: Are the Firebase secrets right (nothing is shown or sent)
+        env: { FIREBASE_KEY: '${{ secrets.FIREBASE_KEY }}', FIREBASE_APP: '${{ secrets.FIREBASE_APP }}' }
+        run: |
+          mkdir -p out
+          { python3 -c "import json,os; a=json.loads(os.environ['FIREBASE_APP']); k=json.loads(os.environ['FIREBASE_KEY']); print('app file ok', any(c['client_info']['android_client_info']['package_name']=='com.dojang.attendance' for c in a['client'])); print('key file ok', k.get('type')=='service_account'); print('same project', a['project_info']['project_id']==k['project_id'])" 2>&1 | grep -E '^(app|key|same)|Error' | cut -c1-120
+          python3 tools/notify.py updates 1.0.8 check 2>&1 | tail -1 | cut -c1-600; } | tee out/firebase.txt
       - name: Build
-        env: { APP_VERSION_NAME: 0.9.0, APP_VERSION_CODE: 900 }
+        env: { APP_VERSION_NAME: 0.9.0, APP_VERSION_CODE: 900, FIREBASE_APP: '${{ secrets.FIREBASE_APP }}' }
         run: |
           mkdir -p out
           gradle testDebugUnitTest assembleDebug 2>&1 | tee out/build.txt; exit ${PIPESTATUS[0]}
@@ -29,6 +35,7 @@ jobs:
       - name: Use the app
         uses: reactivecircus/android-emulator-runner@v2
         env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
           UPDATE: ${{ hashFiles('e2e/update') }}
         with:
           api-level: ${{ matrix.api }}

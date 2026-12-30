@@ -37,24 +37,41 @@
   function show() { stack.forEach((s) => { if (s !== top() && s.leave) s.leave(); s.el.classList.toggle('on', s === top()); }); Object.values(roots).forEach((s) => { if (s !== top()) s.el.classList.remove('on'); }); draw(); }
   function draw() {
     const s = top(); if (!s) return;
-    render(s.el, s.tpl, Object.assign({ nav: nav }, s.vals()));
+    render(s.el, s.tpl, Object.assign({ nav: nav, moreFade: s.more ? 1 : 0, fadeH: Math.min(200, Math.round(innerHeight * 0.24)), onScroll: () => measure(s) }, s.vals()));
+    measure(s);
     if (layer) render(layerEl, layer.tpl, layer.vals()); else layerEl.textContent = '';
     bars(s);
   }
+  /* the long fade shows only while there is more to scroll to */
+  function measure(s) {
+    const b = s.el.querySelector('[data-scroll]'); if (!b) return;
+    const more = b.scrollHeight - b.scrollTop - b.clientHeight > 24;
+    if (more !== !!s.more) { s.more = more; if (top() === s) draw(); }
+  }
+  /* keep the box being typed in clear of the floating button */
+  function clear() {
+    const e = document.activeElement, b = e && e.tagName === 'INPUT' && e.closest('[data-scroll]'); if (!b) return;
+    const over = e.getBoundingClientRect().bottom + 16 - (innerHeight - 80); if (over > 0) b.scrollTop += over;
+  }
+  document.addEventListener('focusin', () => setTimeout(clear, 60));
   let barKey = '';
   function bars(s) {
-    const b = splashEl.firstChild ? ['#000000', '#000000', false] : (s.bars && s.bars()) || ((layer || s.dim()) ? ['#929AAB', s.sheet() ? '#FFFFFF' : '#949CAE', true] : ['#F4F5F8', '#FFFFFF', true]);
+    const b = splashEl.firstChild ? ['#000000', '#000000', false] : (s.bars && s.bars()) || ((layer || s.dim()) ? ['#929AAB', s.sheet() ? '#FFFFFF' : '#929AAB', true] : ['#F4F5F8', '#F4F5F8', true]);
     if (N && b.join() !== barKey) { barKey = b.join(); N.bars(b[0], b[1], b[2]); }
   }
   function tab(name) {
     stack.slice(1).forEach((s) => s.el.remove());
     if (!roots[name]) { roots[name] = new ({ Main, Students, Payments, Settings })[name](); mount(roots[name]); }
-    stack = [roots[name]]; if (stack[0].enter) stack[0].enter(); show();
+    const to = TABS.indexOf(name) * 100, slide = nav.x !== to;
+    stack = [roots[name]]; if (stack[0].enter) stack[0].enter(); nav.move = 'none'; show();
+    if (slide) { roots[name].el.offsetWidth; nav.x = to; nav.move = 'transform 0.45s cubic-bezier(0.3, 1.45, 0.5, 1)'; draw(); }
   }
   function push(s) { blur(); mount(s); stack.push(s); show(); }
   function pop() { blur(); if (stack.length < 2) return; const s = stack.pop(); s.el.remove(); show(); }
   const blur = () => { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); };
-  const nav = { Main: () => tab('Main'), Students: () => tab('Students'), Payments: () => tab('Payments'), Settings: () => tab('Settings') };
+  const TABS = ['Main', 'Students', 'Payments', 'Settings'];
+  const blurs = !!(window.CSS && CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'))) && !window.FORCE_OLD;
+  const nav = { x: 0, move: 'none', glass: blurs ? 'linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.34))' : 'rgba(255,255,255,0.95)', Main: () => tab('Main'), Students: () => tab('Students'), Payments: () => tab('Payments'), Settings: () => tab('Settings') };
   window.onBack = function () {
     if (splashEl.firstChild) return;
     if (layer) { const l = layer; closeLayer(); if (l.onNo) l.onNo(); return; }
@@ -162,7 +179,7 @@
       const settle = (nx) => { if (!off && nx >= MAX * 0.9) this.set({ drag: null, confirm: 'cancel' }); else if (off && nx <= MAX * 0.1) this.set({ drag: null, confirm: 'undo' }); else this.set({ drag: null }); };
       const dc = st.confirm === 'cancel', extra = st.pickerOpen && c ? S.extras(st.date, c) : [], q = st.query.trim().toLowerCase();
       const own = {}; if (st.pickerOpen && c) S.roster(st.date, c).forEach((s) => { if (extra.indexOf(s.id) < 0) own[s.id] = 1; });
-      const pick = st.pickerOpen && c ? S.students().filter((s) => !own[s.id] && (!q || s.name.toLowerCase().indexOf(q) >= 0)).map((s) => { const on = st.picked.indexOf(s.id) >= 0; return { key: s.id, name: s.name, belt: beltText(s.belt), color: beltColor(s.belt), on: on, boxBg: on ? '#C8102E' : '#FFFFFF', boxBorder: on ? '#C8102E' : '#B9C0CE', toggle: () => this.set({ picked: on ? st.picked.filter((x) => x !== s.id) : st.picked.concat([s.id]) }) }; }) : [];
+      const pick = st.pickerOpen && c ? S.students().filter((s) => !own[s.id] && (!q || s.name.toLowerCase().indexOf(q) >= 0)).map((s) => { const on = st.picked.indexOf(s.id) >= 0; return { key: s.id, name: s.name, belt: beltText(s.belt), color: beltColor(s.belt), on: on, edge: on ? INK : '#C3C9D6', dot: on ? 1 : 0, dotS: on ? 'scale(1)' : 'scale(0.4)', toggle: () => this.set({ picked: on ? st.picked.filter((x) => x !== s.id) : st.picked.concat([s.id]) }) }; }) : [];
       const dateLabel = (isToday ? 'Today, ' : D.WK[D.day(st.date).getDay()] + ', ') + D.dmy(st.date);
       const out = {
         canAdd: !!c && !off && !future, pickerOpen: st.pickerOpen && !!c, pick: pick, noPick: !pick.length, query: st.query, setQuery: (e) => this.set({ query: e.target.value }),
@@ -472,7 +489,7 @@
         saveTime: () => this.set({ [st.time.of]: wheelTime(st.time), time: null }),
         pickerOpen: st.pickerOpen, openPicker: () => { blur(); this.set({ pickerOpen: true, picked: roster.map((s) => s.id), roster: roster.map((s) => s.id), query: '' }); }, closePicker: () => this.set({ pickerOpen: false }),
         query: st.query, setQuery: (e) => this.set({ query: e.target.value }), create: () => push(new StudentForm(null, (id) => { st.picked = st.picked.concat([id]); st.query = ''; })),
-        pick: st.pickerOpen ? S.students().filter((s) => !q || s.name.toLowerCase().indexOf(q) >= 0).map((s) => { const on = st.picked.indexOf(s.id) >= 0; return { key: s.id, name: s.name, belt: beltText(s.belt), color: beltColor(s.belt), on: on, boxBg: on ? '#C8102E' : '#FFFFFF', boxBorder: on ? '#C8102E' : '#B9C0CE', toggle: () => this.set({ picked: on ? st.picked.filter((x) => x !== s.id) : st.picked.concat([s.id]) }) }; }) : [],
+        pick: st.pickerOpen ? S.students().filter((s) => !q || s.name.toLowerCase().indexOf(q) >= 0).map((s) => { const on = st.picked.indexOf(s.id) >= 0; return { key: s.id, name: s.name, belt: beltText(s.belt), color: beltColor(s.belt), on: on, edge: on ? INK : '#C3C9D6', dot: on ? 1 : 0, dotS: on ? 'scale(1)' : 'scale(0.4)', toggle: () => this.set({ picked: on ? st.picked.filter((x) => x !== s.id) : st.picked.concat([s.id]) }) }; }) : [],
         doneText: same ? 'Done' : 'Save', donePicker: () => { blur(); this.set({ pickerOpen: false, roster: st.picked.slice() }); }
       }, deleteSlider(this));
     }
@@ -486,14 +503,22 @@
   S.onChange(() => { if (top()) draw(); });
   window.onAppResume = function () { S.begin(); if (top() && top().leave) top().leave(); if (roots.Main) roots.Main.enter(); if (top()) draw(); if (!splashEl.firstChild) S.sync(); };
   setInterval(() => { S.begin(); const e = document.activeElement; if (top() && !(e && e.tagName === 'INPUT') && !(top().state.drag)) draw(); }, 60000);
-  window.addEventListener('resize', () => { if (top()) draw(); });
+  window.addEventListener('resize', () => { if (top()) draw(); clear(); });
   const css = document.createElement('style'); css.textContent = window.SPLASH_CSS; document.head.appendChild(css);
-  const go = () => { if (!splashEl.firstChild) return; splashEl.textContent = ''; document.body.className = 'open'; draw(); S.sync(); };
+  const go = () => { if (!splashEl.firstChild) return; splashEl.textContent = ''; document.body.className = 'open'; draw(); S.sync(); if (N && N.askNotify) N.askNotify(); };
   if (window.NO_SPLASH) { document.body.className = 'open'; S.begin(); tab('Main'); S.sync(); }
   else {
     render(splashEl, 'Splash', {});
     const last = setTimeout(go, 3000);
     try { S.begin(); tab('Main'); } finally { requestAnimationFrame(() => setTimeout(() => { clearTimeout(last); go(); }, 1550)); }
   }
+  /* the update notification was tapped: go to Settings and look for the update. A half-filled form is never thrown away. */
+  window.openUpdate = function () {
+    if (splashEl.firstChild) { setTimeout(window.openUpdate, 300); return; }
+    if (layer || top() instanceof StudentForm || top() instanceof Pay || top() instanceof ClassForm) return;
+    tab('Settings');
+    const nv = top().el.querySelector('nav'), box = Array.from(top().el.querySelectorAll('div')).find((d) => d.style.overflowY === 'auto' && !d.contains(nv)); if (box) box.scrollTop = box.scrollHeight;
+    if (N && ['checking', 'loading', 'found', 'ready'].indexOf(upd.state) < 0) { window.onUpdate('checking'); N.checkUpdate(); }
+  };
   if (N) N.ready();
 })();

@@ -32,12 +32,16 @@ class MainActivity : Activity() {
     private val net = Executors.newSingleThreadExecutor()
     @Volatile private var release: Updater.Release? = null
     @Volatile private var apk: File? = null
+    @Volatile private var openUpdate = false
+    @Volatile private var started = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sheet = SheetLink(this)
         phoneKey = PhoneKey(this)
+        UpdateNews.follow(this)
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) openUpdate = intent.getBooleanExtra(UpdateNews.OPEN, false)
         web = WebView(this)
         web.setBackgroundColor(Color.BLACK)
         web.overScrollMode = View.OVER_SCROLL_NEVER
@@ -88,6 +92,13 @@ class MainActivity : Activity() {
     private fun js(name: String, vararg args: Any) {
         val a = args.joinToString(",") { if (it is String) JSONObject.quote(it) else it.toString() }
         runOnUiThread { if (!isDestroyed) web.evaluateJavascript("window.$name&&$name($a)", null) }
+    }
+
+    /** The update notification was tapped while the app was already open. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (!intent.getBooleanExtra(UpdateNews.OPEN, false)) return
+        if (started) js("openUpdate") else openUpdate = true
     }
 
     override fun onResume() {
@@ -202,7 +213,11 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface fun exit() { runOnUiThread { moveTaskToBack(true) } }
-        @JavascriptInterface fun ready() { }
+        @JavascriptInterface fun askNotify() { runOnUiThread { UpdateNews.ask(this@MainActivity) } }
+        @JavascriptInterface fun ready() {
+            started = true
+            if (openUpdate) { openUpdate = false; js("openUpdate") }
+        }
     }
 
     companion object {

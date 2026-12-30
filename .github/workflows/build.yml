@@ -69,6 +69,7 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          FIREBASE_APP: ${{ secrets.FIREBASE_APP }}
         run: gradle assembleRelease --stacktrace
 
       - name: Name the APK
@@ -95,3 +96,13 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Dojang $VERSION" \
             --notes "Built from ${GITHUB_REF_NAME} (${GITHUB_SHA::7})."
+
+      # A problem here never undoes the release: the update still shows under Settings > Check update.
+      - name: Tell the phones (update notification)
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        run: |
+          if [ -z "$FIREBASE_KEY" ]; then echo "No FIREBASE_KEY secret: no notification sent."; exit 0; fi
+          python3 tools/notify.py updates "$VERSION"

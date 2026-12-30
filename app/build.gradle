@@ -6,6 +6,9 @@ plugins {
 // The build workflow works out the version: latest GitHub release + 1 (e.g. 1.0.0 -> 1.0.1).
 def appVersionName = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
 def appVersionCode = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+// Settings for update notifications (google-services.json), kept as a GitHub secret. Without it the app builds with no notifications.
+def firebase = System.getenv("FIREBASE_APP")?.trim() ? new groovy.json.JsonSlurper().parseText(System.getenv("FIREBASE_APP")) : null
+def firebaseApp = firebase?.client?.find { it.client_info.android_client_info.package_name == "com.dojang.attendance" }
 def keystorePath = System.getenv("SIGNING_KEYSTORE_PATH")
 
 android {
@@ -19,6 +22,15 @@ android {
         versionCode appVersionCode
         versionName appVersionName
         buildConfigField "String", "GITHUB_REPO", "\"${System.getenv('GITHUB_REPOSITORY') ?: 'none/none'}\""
+    }
+
+    if (firebaseApp) {
+        defaultConfig {
+            resValue "string", "google_app_id", firebaseApp.client_info.mobilesdk_app_id
+            resValue "string", "gcm_defaultSenderId", firebase.project_info.project_number
+            resValue "string", "google_api_key", firebaseApp.api_key[0].current_key
+            resValue "string", "project_id", firebase.project_info.project_id
+        }
     }
 
     buildFeatures {
@@ -37,7 +49,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField "String", "UPDATE_TOPIC", '"updates-test"'
+        }
         release {
+            buildConfigField "String", "UPDATE_TOPIC", '"updates"'
             minifyEnabled false
             signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
         }
@@ -58,6 +74,7 @@ android {
 
 dependencies {
     implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'com.google.firebase:firebase-messaging:24.0.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20231013'
 }
