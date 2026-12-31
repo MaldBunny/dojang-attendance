@@ -396,9 +396,46 @@
       return {
         monthLabel: D.FULL[st.sel % 12] + ' ' + y, total: rm(list.reduce((a, p) => a + p.amount, 0)), empty: !list.length,
         rows: list.map((p) => { const s = S.student(p.student) || { name: 'Unknown', active: false }; return Object.assign({ name: s.name, initials: initials(s.name), date: D.dmy(p.date), amount: rm(p.amount), what: payRight(p), open: () => { if (!this.moved && s.active) push(new Student(s.id)); this.moved = false; } }, swipe(this, p, s.name)); }),
+        venues: () => push(new VenueReport(st.sel)),
         pickerOpen: st.pickerOpen, viewYear: st.viewYear, togglePicker: () => this.set({ pickerOpen: !st.pickerOpen, viewYear: y }), closePicker: () => this.set({ pickerOpen: false }),
         prevYear: () => this.set({ viewYear: st.viewYear - 1 }), nextYear: () => this.set({ viewYear: st.viewYear + 1 }),
         months: D.MON.map((m, i) => { const key = st.viewYear * 12 + i, on = key === st.sel; return { label: m, on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D9E2', pick: () => this.set({ sel: key, pickerOpen: false }) }; })
+      };
+    }
+  }
+
+  /* ---- Venue report ---- */
+  class VenueReport extends Screen {
+    constructor(k) {
+      const v = S.venues(), last = VenueReport.last || S.s.venue;
+      super('VenueReport', { sel: k, viewYear: Math.floor(k / 12), pickerOpen: false, venueOpen: false, venue: v.indexOf(last) >= 0 ? last : v[0] || '' });
+    }
+    closeOne() { if (this.state.pickerOpen || this.state.venueOpen) { this.set({ pickerOpen: false, venueOpen: false }); return true; } return false; }
+    data() {
+      const st = this.state, d = S.venueMonth(st.venue, st.sel), y = Math.floor(st.sel / 12), m = st.sel % 12;
+      const end = st.sel === D.monthKey(D.today()) ? D.day(D.today()).getDate() : new Date(y, m + 1, 0).getDate();
+      return {
+        kind: 'venue', venue: st.venue, range: '01-' + D.pad(end) + '/' + D.pad(m + 1) + '/' + y, generated: D.dmy(D.today()),
+        file: (st.venue.trim().replace(/\s+/g, '_').replace(/[^A-Za-z0-9_-]/g, '') || 'Venue') + '_' + D.MON[m] + '_' + y + '.pdf',
+        count: d.count, paid: d.monthly.filter((r) => r.paid).length, used: d.credit.reduce((n, r) => n + r.used, 0),
+        monthly: d.monthly.map((r) => ({ id: r.id, active: r.active, name: r.name, also: r.also, present: r.present, absent: r.absent, paid: r.paid, amount: r.paid ? rm(r.amount) : '' })),
+        credit: d.credit
+      };
+    }
+    vals() {
+      const st = this.state, d = this.data(), y = Math.floor(st.sel / 12), mon = D.MON[st.sel % 12], nm = d.monthly.length, nc = d.credit.length;
+      const base = (r) => ({ key: r.id, name: r.name, initials: initials(r.name), present: r.present, absent: r.absent, absentFg: r.absent ? '#C8102E' : GREY, other: r.also, open: () => { if (r.active) push(new Student(r.id)); } });
+      return {
+        back: pop, venue: st.venue || 'No venue yet', mon: mon + ' ' + y, monthLabel: D.FULL[st.sel % 12] + ' ' + y, any: d.count > 0, empty: !d.count, hasM: nm > 0, hasC: nc > 0,
+        count: d.count, nm: nm, nc: nc, np: d.paid, nu: nm - d.paid, used: d.used, gap_nm: nm && nc ? 3 : 0, gap_np: d.paid && d.paid < nm ? 3 : 0,
+        monthly: d.monthly.map((r) => Object.assign(base(r), { big: r.amount, what: mon + (r.paid ? ' paid' : ' not paid'), fg: r.paid ? GREEN : '#C8102E' })),
+        credit: d.credit.map((r) => Object.assign(base(r), { big: String(r.used), what: r.used === 1 ? 'credit used' : 'credits used', fg: GREY })),
+        share: () => { if (N) N.share(JSON.stringify(this.data())); },
+        venueOpen: st.venueOpen, toggleVenue: () => { if (S.venues().length) this.set({ venueOpen: !st.venueOpen, pickerOpen: false }); }, closeVenue: () => this.set({ venueOpen: false }),
+        venues: S.venues().map((v) => ({ key: v, name: v, on: v === st.venue, bg: v === st.venue ? '#E9ECF3' : 'transparent', w: v === st.venue ? 700 : 500, pick: () => { VenueReport.last = v; this.set({ venue: v, venueOpen: false }); } })),
+        pickerOpen: st.pickerOpen, viewYear: st.viewYear, togglePicker: () => this.set({ pickerOpen: !st.pickerOpen, venueOpen: false, viewYear: y }), closePicker: () => this.set({ pickerOpen: false }),
+        prevYear: () => this.set({ viewYear: st.viewYear - 1 }), nextYear: () => this.set({ viewYear: st.viewYear + 1 }),
+        months: D.MON.map((l, i) => { const key = st.viewYear * 12 + i, on = key === st.sel; return { label: l, on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D9E2', pick: () => this.set({ sel: key, pickerOpen: false }) }; })
       };
     }
   }

@@ -300,6 +300,37 @@
     commit();
   }
 
+  /* ---- Venue report: who has a Present or Absent at one venue in one month. Facts only: nothing here guesses what a credit is worth. ---- */
+  const venueOf = (a) => (S.classes[a.cls] ? S.classes[a.cls].venue : a.label.replace(/, (Sun|Mon|Tue|Wed|Thu|Fri|Sat) .*$/, ''));
+  function venues() {
+    const x = {};
+    Object.values(S.classes).forEach((c) => { if (c.active) x[c.venue] = 1; });
+    Object.values(S.attendance).forEach((a) => { x[venueOf(a)] = 1; });
+    return Object.keys(x).filter((v) => v).sort((a, b) => a.localeCompare(b));
+  }
+  function venueMonth(venue, k) {
+    const by = {};
+    Object.values(S.attendance).forEach((a) => {
+      if (D.monthKey(a.date) !== k || a.date > today() || isCancelled(a.date, a.cls) || !(a.present || isOver(a)) || !S.students[a.student]) return;
+      const r = by[a.student] || (by[a.student] = { here: [], also: {} }), v = venueOf(a);
+      if (v === venue) r.here.push(a); else r.also[v] = 1;
+    });
+    const monthly = [], credit = [];
+    const line = (s, list, also) => ({ id: s.id, name: s.name, active: s.active, also: also, present: list.filter((a) => a.present).length, absent: list.filter((a) => !a.present).length });
+    const ids = Object.keys(by).filter((id) => by[id].here.length);
+    ids.map(student).sort(byName).forEach((s) => {
+      const r = by[s.id], also = Object.keys(r.also).sort().join(', '), used = r.here.filter((a) => a.used > 0), paid = paidMonth(s.id, k);
+      /* by the month that was paid for, never by the day it was paid; several months at once count one share each */
+      let amount = 0;
+      if (paid) (idx().pays[s.id] || []).forEach((p) => { const m = p.months ? p.months.split(',').map(parseMonth).filter((x) => x != null) : []; if (m.indexOf(k) >= 0) amount += p.amount / m.length; });
+      /* someone who changed plan during the month keeps the credits already used */
+      const isMonthly = paid || (s.plan === 'Monthly' && !used.length), rest = isMonthly && used.length ? r.here.filter((a) => !(a.used > 0)) : r.here;
+      if (isMonthly) monthly.push(Object.assign(line(s, rest, also), { paid: paid, amount: Math.round(amount * 100) / 100 }));
+      if (!isMonthly || used.length) credit.push(Object.assign(line(s, isMonthly ? used : r.here, also), { used: used.reduce((n, a) => n + a.used, 0) }));
+    });
+    return { count: ids.length, monthly: monthly, credit: credit };
+  }
+
   window.D = D;
   window.Store = {
     get s() { return S; }, student, students, credits, paidMonth, paidUntil, classes, classesOn, roster, members, label, isCancelled, ended, settle, tick, cancelClass, undoCancel,
@@ -312,7 +343,7 @@
     adjust: (sid, n) => { ledger(sid, 'Manual adjustment', n); commit(); },
     requests, saveRequest, ITEMS, STATES, waitingFor: (sid) => requests(sid).filter((q) => q.status === 'Pending').map((q) => q.item), oldScript: () => oldScript,
     removePayment: (id) => { del('payments', id); commit(); },
-    allPays: () => Object.values(S.payments),
+    venues, venueMonth, allPays: () => Object.values(S.payments),
     connected: () => !!(N && N.connected()), syncing: () => !!sending, failed: () => failed,
     onChange: (f) => listeners.push(f), begin: () => { if (settle()) persist(); index = null; }
   };

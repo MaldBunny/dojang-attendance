@@ -48,6 +48,10 @@ jobs:
           disable-animations: false
           script: |
             adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb push e2e/venue-state.json /data/local/tmp/s.json
+            adb shell "run-as com.dojang.attendance mkdir -p files; run-as com.dojang.attendance cp /data/local/tmp/s.json files/data.json"
+            python3 e2e/venue.py out/venue${{ matrix.api }} 2>&1 | tee out/venue.txt
+            adb shell am force-stop com.dojang.attendance
             adb push e2e/demo-state.json /data/local/tmp/s.json
             adb shell "run-as com.dojang.attendance mkdir -p files; run-as com.dojang.attendance cp /data/local/tmp/s.json files/data.json"
             python3 e2e/drive.py out/api${{ matrix.api }} 2>&1 | tee out/run.txt

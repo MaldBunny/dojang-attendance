@@ -113,7 +113,15 @@ s = tabs(load('Payments'))
 a = '<a href="Student.dc.html" style="flex: none; height: 64px;'
 s = rep(s, a, SW1 % ('14px', 'r', 'r') + '<a ' + CLICK % 'r.open' + ' ' + EV % (('r',) * 4) + 'style="position: relative; touch-action: pan-y; transform: translateX({{r.x}}px); transition: {{r.trans}}; height: 64px;')
 s = rep(s, '{{r.what}}</span>\n</span>\n</a>\n</sc-for>', '{{r.what}}</span>\n</span>\n</a></div>\n</sc-for>')
+s = rep(s, 'href="VenueReport.dc.html" aria-label="Venue report"', CLICK % 'venues' + ' aria-label="Venue report"')
 T['Payments'] = s
+
+# ---------- Venue report
+s = load('VenueReport')
+s = rep(s, 'href="Payments.dc.html"', CLICK % 'back')
+s = rep(s, '<button aria-label="Share PDF"', '<button onClick="{{share}}" aria-label="Share PDF"')
+s = rep(s, 'href="Student.dc.html"', CLICK % 'r.open', 2)
+T['VenueReport'] = s
 
 # ---------- Send report
 s = fade(load('ShareReport'))

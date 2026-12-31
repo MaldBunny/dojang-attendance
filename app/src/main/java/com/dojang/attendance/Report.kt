@@ -29,6 +29,7 @@ object Report {
 
     @Synchronized
     fun make(ctx: Context, o: JSONObject): File {
+        if (o.optString("kind") == "venue") return save(ctx, VenuePdf.make(ctx, o), o)
         fun font(w: Int) = Typeface.createFromAsset(ctx.assets, "www/fonts/Inter-$w.ttf")
         val regular = font(400)
         val semi = font(600)
@@ -72,6 +73,10 @@ object Report {
             text("Generated ${o.getString("generated")} · Page ${n + 1} of $pages", RIGHT, 795f, 10.5f, regular, "#8A93A6", true)
             doc.finishPage(page)
         }
+        return save(ctx, doc, o)
+    }
+
+    private fun save(ctx: Context, doc: PdfDocument, o: JSONObject): File {
         val dir = File(ctx.cacheDir, "reports").apply { mkdirs() }
         dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 24 * 3600_000L) it.delete() }
         val out = File(dir, File(o.getString("file")).name)
