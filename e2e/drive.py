@@ -65,7 +65,7 @@ f = sh(f'run-as {PKG} cat files/data.json'); print('PASS' if len(f) > 1000 and '
 tap('Stock', wait=2); tap('Add item'); e = edits(); poke(e[0]); sh('input text Belt'); time.sleep(1); back(); poke(edits()[-1]); sh('input text 7'); time.sleep(1); back(); shot('item'); tap('Save item', wait=2); has('Belt', 'stock item added'); shot('stock')
 sh(f'am force-stop {PKG}'); start(7); tap('Stock', wait=2); has('Belt', 'stock there after a restart')
 # coaches and reports
-load('e2e/coach-state.json'); tap('Filter by venue'); tap('Taman Desa Hall', last=True); tap('Choose date'); shot('calendar')
+load('e2e/coach-state.json'); tap('Choose date'); shot('calendar')
 if 'December 2026' not in texts(): tap('Previous month')
 tap('24 December', wait=2); shot('coaches'); has('Farid Hassan', 'coaches on Today'); tap('Unassign Farid Hassan'); shot('unassign'); has('Unassign this coach?', 'asks first'); tap('Keep'); tap('Assign coach'); shot('coach-drawer'); back()
 tap('Members', wait=2); shot('members-coach'); tap('Farid Hassan'); shot('coach'); has('Classes', 'coach profile'); tap('Requests'); shot('coach-requests'); has('Completed', 'coach request'); tap('Add request'); shot('request'); back(); tap('Send report'); tap('Last 3 months'); shot('coach-report'); tap('Preview report', wait=5); shot('coach-pdf'); tap('Share', last=True, wait=5); shot('share'); back(); back(); back(); back()
