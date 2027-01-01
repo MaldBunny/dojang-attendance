@@ -24,7 +24,7 @@ CLICK = 'onClick="{{%s}}" role="button" tabindex="0"'
 def tabs(s):
     i = s.index('<nav aria-label="Main"')
     head, nav = s[:i], s[i:]
-    for x in ('Main', 'Students', 'Payments', 'Settings'):
+    for x in ('Main', 'Students', 'Payments', 'Stock', 'Settings'):
         nav = rep(nav, 'href="%s.dc.html"' % x, CLICK % ('nav.' + x))
     # the red bubble slides from tab to tab; phones that can't blur get a nearly solid bar
     nav, n = re.subn(r'transform: translateX\(\d+%\)"', 'transform: translateX({{nav.x}}%); transition: {{nav.move}}"', nav); assert n == 1
@@ -55,11 +55,11 @@ j = s.index('<div style="margin-top: 10px; display: flex; align-items: center; j
 CAL = s[i:j]
 i = s.index('<sc-if value="{{confirmOpen}}"'); CONFIRM = s[i:s.index('</sc-if>\n<sc-if value="{{pickerOpen}}"', i)]
 
-# ---------- Students
+# ---------- Members
 s = tabs(load('Students'))
 s = rep(s, 'href="AddStudent.dc.html"', CLICK % 'add')
-s = rep(s, '<a href="Student.dc.html"', '<a ' + CLICK % 's.open')
-s = rep(s, 'No students match "{{query}}".', '{{emptyText}}')
+s = rep(s, '<a href="{{s.href}}"', '<a ' + CLICK % 's.open')
+s = rep(s, 'No members match "{{query}}".', '{{emptyText}}')
 T['Students'] = s
 
 # ---------- Add / edit student
@@ -77,14 +77,10 @@ T['AddStudent'] = s
 # ---------- Student profile
 s = load('Student')
 s = rep(s, 'href="Students.dc.html"', CLICK % 'back')
-s = rep(s, 'href="ShareReport.dc.html"', CLICK % 'report')
-s = rep(s, 'href="EditStudent.dc.html"', CLICK % 'edit')
+s = rep(s, 'href="{{reportHref}}"', CLICK % 'report')
+s = rep(s, 'href="{{editHref}}"', CLICK % 'edit')
 s = rep(s, 'href="AddPayment.dc.html"', CLICK % 'pay')
 s = rep(s, 'href="AddPaymentMonthly.dc.html"', CLICK % 'pay')
-s = rep(s, 'flex: none">NA</span>', 'flex: none">{{initials}}</span>')
-s = rep(s, 'ellipsis">Nur Aisyah</h1>', 'ellipsis">{{name}}</h1>')
-s = rep(s, 'background: #2E9E4F; border: 1px solid #B9C0CE"></span>Green belt</div>', 'background: {{beltColor}}; border: 1px solid #B9C0CE"></span>{{belt}}</div>')
-s = rep(s, 'tabular-nums">+60 12-345 6789</div>', 'tabular-nums">{{phoneText}}</div>')
 s = rep(s, 'href="tel:+60123456789" aria-label="Call +60 12-345 6789"', CLICK % 'call' + ' aria-label="Call {{phoneText}}"')
 s = rep(s, '<button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D5D9E2; background: #FFFFFF; color: #1B2A4A; font-size: 14px; font-weight: 600; flex: none">Add number', '<button onClick="{{edit}}" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D5D9E2; background: #FFFFFF; color: #1B2A4A; font-size: 14px; font-weight: 600; flex: none">Add number')
 SW1 = '<div style="flex: none; position: relative; border-radius: %s; background: {{%s.swipeBg}}; overflow: hidden"><span aria-hidden="true" style="position: absolute; right: 18px; top: 0; bottom: 0; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{%s.swipeFg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></span>'
@@ -94,7 +90,6 @@ s = rep(s, a, SW1 % ('12px', 'i', 'i') + '<div ' + EV % (('i',) * 4) + 'style="p
 s = rep(s, '{{i.right}}</span>\n</div>\n</sc-for>', '{{i.right}}</span>\n</div></div>\n</sc-for>')
 s = rep(s, '</sc-for>\n<sc-if value="{{isReq}}"', '</sc-for>\n<sc-if value="{{noItems}}"><div style="padding: 28px 12px; text-align: center; font-size: 14px; color: #5A6478">{{noItemsText}}</div></sc-if>\n<sc-if value="{{isReq}}"')
 s = rep(s, 'padding: 40px 0; text-align: center; font-size: 14px; color: #5A6478">No requests yet', 'padding: 28px 12px; text-align: center; font-size: 14px; color: #5A6478">No requests yet')
-s = rep(s, 'border-radius: 22px 22px 0 0; display: flex; flex-direction: column', 'border-radius: 22px 22px 0 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column')
 T['Student'] = s
 
 # ---------- Record payment
@@ -113,12 +108,21 @@ s = tabs(load('Payments'))
 a = '<a href="Student.dc.html" style="flex: none; height: 64px;'
 s = rep(s, a, SW1 % ('14px', 'r', 'r') + '<a ' + CLICK % 'r.open' + ' ' + EV % (('r',) * 4) + 'style="position: relative; touch-action: pan-y; transform: translateX({{r.x}}px); transition: {{r.trans}}; height: 64px;')
 s = rep(s, '{{r.what}}</span>\n</span>\n</a>\n</sc-for>', '{{r.what}}</span>\n</span>\n</a></div>\n</sc-for>')
+s = rep(s, 'href="VenueReport.dc.html" aria-label="Venue report"', CLICK % 'venues' + ' aria-label="Venue report"')
 T['Payments'] = s
+
+# ---------- Venue report
+s = load('VenueReport')
+s = rep(s, 'href="Payments.dc.html"', CLICK % 'back')
+s = rep(s, '<button aria-label="Share PDF"', '<button onClick="{{share}}" aria-label="Share PDF"')
+s = rep(s, 'href="Student.dc.html"', CLICK % 'r.open', 2)
+T['VenueReport'] = s
 
 # ---------- Send report
 s = fade(load('ShareReport'))
 s = rep(s, 'href="Student.dc.html"', CLICK % 'back')
 s = rep(s, 'color: #5A6478">Nur Aisyah</div>', 'color: #5A6478">{{student}}</div>')
+s = rep(s, 'margin: 0 4px 8px">Student</div>', 'margin: 0 4px 8px">{{role}}</div>')  # a coach's report uses the same page
 i = s.index('<div style="width: 357px; height: 505px;'); j = s.index('<div style="padding: 10px 16px 16px">\n<button onClick="{{shareFromPreview}}"')
 s = s[:i] + '<sc-for list="{{pages}}" as="p"><img src="{{p.src}}" alt="{{p.alt}}" style="width: 100%; max-width: 480px; display: block; border-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); background: #FFFFFF; flex: none"></sc-for>\n</div>\n' + s[j:]
 s = rep(s, 'padding: 0 16px 16px; display: flex; justify-content: center">', 'padding: 0 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px">')
@@ -140,7 +144,7 @@ s = s[:i] + '''<sc-for list="{{week}}" as="d"><div style="display: flex; gap: 12
 s = rep(s, '<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">Google Sheet</span>', '<span onClick="{{openConnect}}" role="button" tabindex="0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">Google Sheet</span>')
 s = rep(s, '<span style="flex: none; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 10px; background: #E3F3E8; color: #1E6B34">Connected</span>', '<span onClick="{{openConnect}}" style="flex: none; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 10px; background: {{pillBg}}; color: {{pillFg}}">{{pill}}</span>')
 i = s.index('</section>\n</div>\n<div data-fade')
-H2 = '<h2 style="font-size: 12px; font-weight: 600; color: #5A6478; text-transform: uppercase; letter-spacing: 0.6px; margin: 0 4px 8px">'
+H2 = '<h2 style="font-size: 13px; font-weight: 600; color: #1B2A4A; margin: 0 4px 8px">'
 s = s[:i] + '</section>\n<section>\n' + H2 + '''App</h2>
 <div style="background: #FFFFFF; border: 1px solid #E2E5EC; border-radius: 16px">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 12px 8px 14px; box-sizing: border-box"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">Version {{version}}</span><sc-if value="{{updateText}}"><span aria-live="polite" style="font-size: 12px; color: {{updateColor}}">{{updateText}}</span></sc-if></span><button onClick="{{checkUpdate}}" disabled="{{updateBusy}}" style="flex: none; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid {{updBorder}}; background: {{updBg}}; color: {{updFg}}; font-size: 14px; font-weight: 600">{{updateLabel}}</button></div>
@@ -153,7 +157,6 @@ s = fade(load('ClassSetup'))
 s = rep(s, 'href="Settings.dc.html" aria-label="Back to settings"', CLICK % 'back' + ' aria-label="Back to settings"')
 s = rep(s, '700">Edit class</h1>', '700">{{title}}</h1>')
 s = rep(s, '<a href="Settings.dc.html" style="height: 52px', '<a %s style="height: 52px' % (CLICK % 'save'))
-s = rep(s, 'href="AddStudent.dc.html"', CLICK % 'create')
 for w in ('start', 'end'):
     L = 'Start' if w == 'start' else 'End'
     s = rep(s, '<input value="{{t.%s}}" aria-label="%s time" style="width: 84px; height: 38px; box-sizing: border-box; border: 1px solid #D5D9E2; border-radius: 10px; padding: 0 8px;' % (w, L),
@@ -162,7 +165,7 @@ s = re.sub(r'(<button onClick="\{\{t\.pickStart\}\}"[^>]*>)', r'\1{{t.start}}</b
 s = re.sub(r'(<button onClick="\{\{t\.pickEnd\}\}"[^>]*>)', r'\1{{t.end}}</button>', s)
 s = rep(s, 'No students yet. Tap "Add students".', 'No students yet')
 s = rep(s, '<button style="height: 44px; border: 0; background: transparent; color: #C8102E; font-size: 14px; font-weight: 600">Delete this class</button>', '<sc-if value="{{canDelete}}">' + DELETE_SLIDER + '</sc-if>')
-s = rep(s, 'max-height: 640px', 'height: 76%')
+i = s.index('aria-label="Add students" style="position: absolute'); s = s[:i].replace('max-height: 640px', 'max-height: 76%') + s[i:].replace('max-height: 640px', 'height: 76%')
 s = rep(s, '<sc-if value="{{pickerOpen}}"', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'time_wheel.html')).read() + '<sc-if value="{{pickerOpen}}"')
 T['ClassSetup'] = s
 
@@ -170,6 +173,7 @@ T['ClassSetup'] = s
 c = CONFIRM[CONFIRM.index('>') + 1:]
 T['Dialog'] = c.replace('position: absolute; inset: 0;', 'position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B2A4A;', 1)
 d = T['Dialog']
+DIALOG = T['Dialog']
 d = between(d, '<div style="width: 44px; height: 44px; border-radius: 22px;', '<h2 id="cc-title"')
 d = between(d, '<p style="margin: 8px 0 0;', '<div style="display: flex; gap: 10px; margin-top: 20px">',
   '''<div style="margin-top: 16px; background: #FFFFFF; border: 1px solid {{fieldBorder}}; border-radius: 14px; height: 52px; padding: 0 14px; display: flex; align-items: center"><input value="{{code}}" onChange="{{setCode}}" aria-label="Connection code" placeholder="Connection code" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 15px; color: #1B2A4A"></div>
@@ -179,6 +183,29 @@ PAY_ROWS = '''<div style="margin-top: 12px"><sc-for list="{{dlgRows}}" as="l" hi
 '''
 T['PayConfirm'] = between(between(T['Dialog'], '<div style="width: 44px; height: 44px; border-radius: 22px;', '<h2 id="cc-title"'), '<p style="margin: 8px 0 0;', '<div style="display: flex; gap: 10px; margin-top: 20px">', PAY_ROWS)
 T['Connect'] = rep(d, '<button onClick="{{dlgYes}}"', '<button onClick="{{dlgYes}}" disabled="{{busy}}"')
+
+# a pop-up that only informs has one button
+i = DIALOG.index('<button onClick="{{dlgYes}}"'); j = DIALOG.index('</button>', i) + 9
+T['Dialog'] = DIALOG[:i] + '<sc-if value="{{dlgCan}}">' + DIALOG[i:j] + '</sc-if>' + DIALOG[j:]
+
+# ---------- Stock
+s = tabs(load('Stock'))
+s = rep(s, 'href="StockAdd.dc.html"', CLICK % 'add')
+s = rep(s, 'href="StockItem.dc.html"', CLICK % 'it.open')
+T['Stock'] = s
+s = load('StockItem')
+s = rep(s, 'href="Stock.dc.html"', CLICK % 'back')
+s = rep(s, 'href="StockEdit.dc.html"', CLICK % 'edit')
+s = rep(s, '>Uniform</h1>', '>{{name}}</h1>')
+s = rep(s, 'ref="{{scrollBox}}" onScroll="{{onScroll}}" ', '')
+T['StockItem'] = s
+for n, back in (('StockAdd', 'Stock'), ('StockEdit', 'StockItem')):
+    s = fade(load(n))
+    s = rep(s, 'href="%s.dc.html" aria-label="Go back"' % back, CLICK % 'back' + ' aria-label="Go back"')
+    s = rep(s, '<a href="%s.dc.html" style="height: 52px' % back, '<a %s style="height: 52px' % (CLICK % 'save'))
+    s = rep(s, 'maxLength="3"', '')  # a long number typed or pasted is cut by the app itself
+    if n == 'StockEdit': s = s[:s.index('<sc-if value="{{popOpen}}"')] + '</div>'   # the app shows its own pop-up, same look
+    T[n] = s
 
 # ---------- Opening screen (plays once)
 raw = open(os.path.join(SRC, 'Splash.dc.html')).read()

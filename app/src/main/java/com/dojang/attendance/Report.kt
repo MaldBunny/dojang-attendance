@@ -29,6 +29,8 @@ object Report {
 
     @Synchronized
     fun make(ctx: Context, o: JSONObject): File {
+        if (o.optString("kind") == "venue") return save(ctx, VenuePdf.make(ctx, o), o)
+        if (o.optString("kind") == "coach") return save(ctx, CoachPdf.make(ctx, o), o)
         fun font(w: Int) = Typeface.createFromAsset(ctx.assets, "www/fonts/Inter-$w.ttf")
         val regular = font(400)
         val semi = font(600)
@@ -52,7 +54,12 @@ object Report {
             fun line(y: Float, h: Float, color: String) { p.color = Color.parseColor(color); c.drawRect(LEFT, y, RIGHT, y + h, p) }
 
             text("Attendance Report", LEFT, 69f, 26f, bold, "#1B2A4A")
-            text(o.getString("name"), LEFT, 96f, 15f, semi, "#3D4A63")
+            val range = o.getString("range")
+            text(range, RIGHT, 96f, 15f, semi, "#3D4A63", true)
+            var name = o.getString("name")
+            val room = RIGHT - LEFT - 16f - p.measureText(range)
+            if (p.measureText(name) > room) { while (name.isNotEmpty() && p.measureText("$name…") > room) name = name.dropLast(1); name += "…" }
+            text(name, LEFT, 96f, 15f, semi, "#3D4A63")
             line(114f, 3f, "#C8102E")
 
             text("Date", LEFT + 8, 156f, 11f, semi, "#5A6478")
@@ -72,6 +79,10 @@ object Report {
             text("Generated ${o.getString("generated")} · Page ${n + 1} of $pages", RIGHT, 795f, 10.5f, regular, "#8A93A6", true)
             doc.finishPage(page)
         }
+        return save(ctx, doc, o)
+    }
+
+    private fun save(ctx: Context, doc: PdfDocument, o: JSONObject): File {
         val dir = File(ctx.cacheDir, "reports").apply { mkdirs() }
         dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 24 * 3600_000L) it.delete() }
         val out = File(dir, File(o.getString("file")).name)
