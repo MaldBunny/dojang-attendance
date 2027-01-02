@@ -1,0 +1,13 @@
+Android 8.0.0 versionName=69.0.3497.100
+tap Payments
+tap Venue report
+tap Choose venue
+tap Taman Desa Hall
+NOT FOUND Share PDF ['Dojang', 'Back to payments', 'Venue report', 'Choose venue', 'Choose month', 'No attendance in January 2027']
+NOT FOUND Choose venue ['Dojang', 'Payments', 'Venue report', 'Choose month', 'Collected', 'RM 0.00', 'No payments in January 2027', 'Main', 'Today', 'Members', 'Payments', 'Stock', 'Settings']
+NOT FOUND Big Hall Kuala Lumpur ['Dojang', 'Payments', 'Venue report', 'Choose month', 'Collected', 'RM 0.00', 'No payments in January 2027', 'Main', 'Today', 'Members', 'Payments', 'Stock', 'Settings']
+NOT FOUND Share PDF ['Dojang', 'Payments', 'Venue report', 'Choose month', 'Collected', 'RM 0.00', 'No payments in January 2027', 'Main', 'Today', 'Members', 'Payments', 'Stock', 'Settings']
+NOT FOUND Choose month ['Dojang', 'Bangsar Sports Centre', 'Filter by venue', 'Choose date', 'Coach', 'Assign coach', 'AL Aiden Lim Yellow belt · 6 credits left', 'Mark present: Aiden Lim', 'CT Chloe Tan White belt · 8 credits left', 'Mark present: Chloe Tan', 'DL Daniel Lee Green belt · 5 credits left', 'Mark present: Daniel Lee', 'RO Ryan Ong White belt · 3 credits left', 'Mark present: Ryan Ong', 'SI Sofia Ismail White belt · Jan paid', 'Mark present: Sofia Ismail', 'Add student to this class', 'Cancel Class', 'Cancel class: slide right', 'Main', 'Today', 'Members', 'Payments', 'Stock', 'Settings']
+NOT FOUND Nov ['Dojang', 'Bangsar Sports Centre', 'Filter by venue', 'Choose date', 'Coach', 'Assign coach', 'AL Aiden Lim Yellow belt · 6 credits left', 'Mark present: Aiden Lim', 'CT Chloe Tan White belt · 8 credits left', 'Mark present: Chloe Tan', 'DL Daniel Lee Green belt · 5 credits left', 'Mark present: Daniel Lee', 'RO Ryan Ong White belt · 3 credits left', 'Mark present: Ryan Ong', 'SI Sofia Ismail White belt · Jan paid', 'Mark present: Sofia Ismail', 'Add student to this class', 'Cancel Class', 'Cancel class: slide right', 'Main', 'Today', 'Members', 'Payments', 'Stock', 'Settings']
+NOT FOUND Share PDF ['Dojang', 'Bangsar Sports Centre', 'Filter by venue', 'Choose date', 'Coach', 'Assign coach', 'AL Aiden Lim Yellow belt · 6 credits left', 'Mark present: Aiden Lim', 'CT Chloe Tan White belt · 8 credits left', 'Mark present: Chloe Tan', 'DL Daniel Lee Green belt · 5 credits left', 'Mark present: Daniel Lee', 'RO Ryan Ong White belt · 3 credits left', 'Mark present: Ryan Ong', 'SI Sofia Ismail White belt · Jan paid', 'Mark present: Sofia Ismail', 'Add student to this class', 'Cancel Class', 'Cancel class: slide right', 'Main', 'Today', 'Members', 'Payments', 'Stock', 'Settings']
+no crash

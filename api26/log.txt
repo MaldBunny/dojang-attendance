@@ -1,0 +1,598 @@
+AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:00.290 11928 11928 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:01.309  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 4 lines
+01-02 08:21:01.342 11928 11928 D AndroidRuntime: Shutting down VM
+01-02 08:21:01.467 11942 11942 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:01.505 11942 11942 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:02.535 11942 11942 D AndroidRuntime: Shutting down VM
+01-02 08:21:02.654 11956 11956 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:02.685 11956 11956 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:21:02.689 11956 11956 D AndroidRuntime: Shutting down VM
+01-02 08:21:04.241  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 4 lines
+01-02 08:21:04.310 11966 11966 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:04.341 11966 11966 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:21:04.348 11966 11966 D AndroidRuntime: Shutting down VM
+01-02 08:21:04.490 11976 11976 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:04.523 11976 11976 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:21:04.808 11976 11976 D AndroidRuntime: Shutting down VM
+01-02 08:21:04.917 11988 11988 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:04.948 11988 11988 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:21:05.336 11988 11988 D AndroidRuntime: Shutting down VM
+01-02 08:21:06.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 6 lines
+01-02 08:21:06.467 11999 11999 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:06.504 11999 11999 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:07.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:07.535 11999 11999 D AndroidRuntime: Shutting down VM
+01-02 08:21:07.644 12013 12013 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:07.680 12013 12013 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:08.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:08.705 12013 12013 D AndroidRuntime: Shutting down VM
+01-02 08:21:08.808 12027 12027 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:08.845 12027 12027 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:09.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:09.870 12027 12027 D AndroidRuntime: Shutting down VM
+01-02 08:21:09.998 12041 12041 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:10.034 12041 12041 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:10.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:11.061 12041 12041 D AndroidRuntime: Shutting down VM
+01-02 08:21:11.168 12055 12055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:11.203 12055 12055 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:11.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:12.229 12055 12055 D AndroidRuntime: Shutting down VM
+01-02 08:21:12.335 12068 12068 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:12.376 12068 12068 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:13.388  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 4 lines
+01-02 08:21:13.424 12068 12068 D AndroidRuntime: Shutting down VM
+01-02 08:21:13.544 12081 12081 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:13.579 12081 12081 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:14.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:14.605 12081 12081 D AndroidRuntime: Shutting down VM
+01-02 08:21:14.714 12095 12095 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:14.754 12095 12095 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:15.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:15.781 12095 12095 D AndroidRuntime: Shutting down VM
+01-02 08:21:15.887 12109 12109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:15.934 12109 12109 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:16.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:16.972 12109 12109 D AndroidRuntime: Shutting down VM
+01-02 08:21:17.075 12123 12123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:17.111 12123 12123 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:17.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:18.135 12123 12123 D AndroidRuntime: Shutting down VM
+01-02 08:21:18.249 12137 12137 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:18.288 12137 12137 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:18.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:19.315 12137 12137 D AndroidRuntime: Shutting down VM
+01-02 08:21:19.460 12151 12151 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:19.497 12151 12151 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:20.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:20.524 12151 12151 D AndroidRuntime: Shutting down VM
+01-02 08:21:20.638 12165 12165 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:20.674 12165 12165 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:21.392  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:21.703 12165 12165 D AndroidRuntime: Shutting down VM
+01-02 08:21:21.805 12179 12179 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:21.843 12179 12179 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:22.388  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:22.871 12179 12179 D AndroidRuntime: Shutting down VM
+01-02 08:21:23.017 12193 12193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:23.053 12193 12193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:23.888  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:24.077 12193 12193 D AndroidRuntime: Shutting down VM
+01-02 08:21:24.184 12207 12207 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:24.220 12207 12207 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:24.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:25.246 12207 12207 D AndroidRuntime: Shutting down VM
+01-02 08:21:25.352 12221 12221 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:25.412 12221 12221 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:26.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:26.452 12221 12221 D AndroidRuntime: Shutting down VM
+01-02 08:21:26.557 12235 12235 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:26.597 12235 12235 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:27.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:27.625 12235 12235 D AndroidRuntime: Shutting down VM
+01-02 08:21:27.728 12249 12249 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:27.765 12249 12249 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:28.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:28.789 12249 12249 D AndroidRuntime: Shutting down VM
+01-02 08:21:28.924 12263 12263 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:28.982 12263 12263 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:29.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:30.005 12263 12263 D AndroidRuntime: Shutting down VM
+01-02 08:21:30.110 12277 12277 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:30.145 12277 12277 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:30.892  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:31.169 12277 12277 D AndroidRuntime: Shutting down VM
+01-02 08:21:31.274 12291 12291 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:31.311 12291 12291 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:31.888  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:32.335 12291 12291 D AndroidRuntime: Shutting down VM
+01-02 08:21:32.473 12305 12305 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:32.512 12305 12305 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:33.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:33.547 12305 12305 D AndroidRuntime: Shutting down VM
+01-02 08:21:33.651 12319 12319 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:33.687 12319 12319 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:34.388  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:34.711 12319 12319 D AndroidRuntime: Shutting down VM
+01-02 08:21:34.819 12333 12333 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:34.856 12333 12333 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:35.392  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:35.887 12333 12333 D AndroidRuntime: Shutting down VM
+01-02 08:21:36.020 12347 12347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:36.058 12347 12347 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:36.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:37.083 12347 12347 D AndroidRuntime: Shutting down VM
+01-02 08:21:37.195 12361 12361 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:37.231 12361 12361 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:37.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:38.257 12361 12361 D AndroidRuntime: Shutting down VM
+01-02 08:21:38.376 12375 12375 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:38.429 12375 12375 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:39.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:39.463 12375 12375 D AndroidRuntime: Shutting down VM
+01-02 08:21:39.569 12389 12389 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:39.606 12389 12389 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:40.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:40.632 12389 12389 D AndroidRuntime: Shutting down VM
+01-02 08:21:40.737 12403 12403 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:40.774 12403 12403 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:41.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:41.801 12403 12403 D AndroidRuntime: Shutting down VM
+01-02 08:21:41.934 12417 12417 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:41.980 12417 12417 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:42.893  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:43.007 12417 12417 D AndroidRuntime: Shutting down VM
+01-02 08:21:43.116 12431 12431 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:43.151 12431 12431 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:43.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:44.177 12431 12431 D AndroidRuntime: Shutting down VM
+01-02 08:21:44.280 12445 12445 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:44.317 12445 12445 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:44.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:45.339 12445 12445 D AndroidRuntime: Shutting down VM
+01-02 08:21:45.471 12459 12459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:45.505 12459 12459 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:46.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:46.529 12459 12459 D AndroidRuntime: Shutting down VM
+01-02 08:21:46.633 12473 12473 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:46.667 12473 12473 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:47.388  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:47.688 12473 12473 D AndroidRuntime: Shutting down VM
+01-02 08:21:47.794 12487 12487 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:47.829 12487 12487 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:48.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:48.856 12487 12487 D AndroidRuntime: Shutting down VM
+01-02 08:21:48.989 12500 12500 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:49.025 12500 12500 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:49.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:50.048 12500 12500 D AndroidRuntime: Shutting down VM
+01-02 08:21:50.155 12514 12514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:50.190 12514 12514 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:50.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:51.214 12514 12514 D AndroidRuntime: Shutting down VM
+01-02 08:21:51.319 12527 12527 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:51.354 12527 12527 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:51.892  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:52.387 12527 12527 D AndroidRuntime: Shutting down VM
+01-02 08:21:52.524 12541 12541 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:52.558 12541 12541 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:53.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:53.584 12541 12541 D AndroidRuntime: Shutting down VM
+01-02 08:21:53.690 12554 12554 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:53.726 12554 12554 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:54.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:54.749 12554 12554 D AndroidRuntime: Shutting down VM
+01-02 08:21:54.870 12568 12568 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:54.919 12568 12568 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:55.892  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:55.958 12568 12568 D AndroidRuntime: Shutting down VM
+01-02 08:21:56.060 12582 12582 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:56.096 12582 12582 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:56.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:57.120 12582 12582 D AndroidRuntime: Shutting down VM
+01-02 08:21:57.226 12596 12596 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:57.262 12596 12596 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:57.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:58.292 12596 12596 D AndroidRuntime: Shutting down VM
+01-02 08:21:58.442 12610 12610 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:58.495 12610 12610 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:21:59.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:21:59.522 12610 12610 D AndroidRuntime: Shutting down VM
+01-02 08:21:59.626 12624 12624 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:21:59.661 12624 12624 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:00.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:00.691 12624 12624 D AndroidRuntime: Shutting down VM
+01-02 08:22:00.794 12638 12638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:00.830 12638 12638 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:01.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:01.867 12638 12638 D AndroidRuntime: Shutting down VM
+01-02 08:22:02.019 12652 12652 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:02.054 12652 12652 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:02.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:03.077 12652 12652 D AndroidRuntime: Shutting down VM
+01-02 08:22:03.194 12666 12666 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:03.229 12666 12666 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:03.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:04.254 12666 12666 D AndroidRuntime: Shutting down VM
+01-02 08:22:04.367 12680 12680 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:04.426 12680 12680 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:05.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:05.472 12680 12680 D AndroidRuntime: Shutting down VM
+01-02 08:22:05.575 12694 12694 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:05.611 12694 12694 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:06.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:06.639 12694 12694 D AndroidRuntime: Shutting down VM
+01-02 08:22:06.742 12708 12708 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:06.778 12708 12708 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:07.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:07.801 12708 12708 D AndroidRuntime: Shutting down VM
+01-02 08:22:07.920 12722 12722 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:07.968 12722 12722 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:08.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:08.992 12722 12722 D AndroidRuntime: Shutting down VM
+01-02 08:22:09.098 12736 12736 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:09.135 12736 12736 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:09.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:10.160 12736 12736 D AndroidRuntime: Shutting down VM
+01-02 08:22:10.263 12749 12749 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:10.298 12749 12749 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:10.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:11.322 12749 12749 D AndroidRuntime: Shutting down VM
+01-02 08:22:11.464 12763 12763 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:11.501 12763 12763 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:12.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:12.535 12763 12763 D AndroidRuntime: Shutting down VM
+01-02 08:22:12.639 12776 12776 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:12.675 12776 12776 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:13.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:13.703 12776 12776 D AndroidRuntime: Shutting down VM
+01-02 08:22:13.807 12790 12790 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:13.845 12790 12790 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:14.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:14.874 12790 12790 D AndroidRuntime: Shutting down VM
+01-02 08:22:15.013 12804 12804 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:15.049 12804 12804 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:15.891  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:16.075 12804 12804 D AndroidRuntime: Shutting down VM
+01-02 08:22:16.183 12817 12817 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:16.218 12817 12817 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:16.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:17.242 12817 12817 D AndroidRuntime: Shutting down VM
+01-02 08:22:17.349 12831 12831 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:17.408 12831 12831 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:18.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:18.451 12831 12831 D AndroidRuntime: Shutting down VM
+01-02 08:22:18.557 12845 12845 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:18.595 12845 12845 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:19.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:19.621 12845 12845 D AndroidRuntime: Shutting down VM
+01-02 08:22:19.727 12859 12859 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:19.765 12859 12859 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:20.390  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:20.793 12859 12859 D AndroidRuntime: Shutting down VM
+01-02 08:22:20.911 12873 12873 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:20.965 12873 12873 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:21.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:21.989 12873 12873 D AndroidRuntime: Shutting down VM
+01-02 08:22:22.095 12887 12887 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:22.131 12887 12887 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:22.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:23.159 12887 12887 D AndroidRuntime: Shutting down VM
+01-02 08:22:23.263 12901 12901 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:23.299 12901 12901 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:23.888  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:24.327 12901 12901 D AndroidRuntime: Shutting down VM
+01-02 08:22:24.468 12915 12915 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:24.503 12915 12915 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:25.388  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:25.528 12915 12915 D AndroidRuntime: Shutting down VM
+01-02 08:22:25.631 12929 12929 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:25.667 12929 12929 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:26.391  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:26.691 12929 12929 D AndroidRuntime: Shutting down VM
+01-02 08:22:26.803 12943 12943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:26.838 12943 12943 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:27.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:27.863 12943 12943 D AndroidRuntime: Shutting down VM
+01-02 08:22:27.996 12957 12957 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:28.032 12957 12957 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:28.890  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:29.061 12957 12957 D AndroidRuntime: Shutting down VM
+01-02 08:22:29.170 12971 12971 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:29.205 12971 12971 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:29.889  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:30.228 12971 12971 D AndroidRuntime: Shutting down VM
+01-02 08:22:30.338 12985 12985 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:30.375 12985 12985 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:31.389  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 4 lines
+01-02 08:22:31.423 12985 12985 D AndroidRuntime: Shutting down VM
+01-02 08:22:31.717 13005 13005 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:31.749 13005 13005 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:31.761 13005 13005 D AndroidRuntime: Shutting down VM
+01-02 08:22:32.392  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 6 lines
+01-02 08:22:32.874 13017 13017 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:32.934 13017 13017 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:32.940 13017 13017 D AndroidRuntime: Shutting down VM
+01-02 08:22:34.052 13028 13028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:34.089 13028 13028 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:35.114 13028 13028 D AndroidRuntime: Shutting down VM
+01-02 08:22:35.216 13042 13042 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:35.248 13042 13042 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:35.255 13042 13042 D AndroidRuntime: Shutting down VM
+01-02 08:22:35.915  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 20 lines
+01-02 08:22:37.354 13052 13052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:37.394 13052 13052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:38.412 13052 13052 D AndroidRuntime: Shutting down VM
+01-02 08:22:38.518 13066 13066 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:38.549 13066 13066 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:38.554 13066 13066 D AndroidRuntime: Shutting down VM
+01-02 08:22:39.859 13076 13076 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:39.896 13076 13076 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:40.915 13076 13076 D AndroidRuntime: Shutting down VM
+01-02 08:22:41.021 13090 13090 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:41.053 13090 13090 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:41.062 13090 13090 D AndroidRuntime: Shutting down VM
+01-02 08:22:42.614  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 8 lines
+01-02 08:22:42.733 13101 13101 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:42.765 13101 13101 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:42.793 13101 13101 D AndroidRuntime: Shutting down VM
+01-02 08:22:43.863  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 6 lines
+01-02 08:22:43.920 13111 13111 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:43.953 13111 13111 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:43.962 13111 13111 D AndroidRuntime: Shutting down VM
+01-02 08:22:44.863  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 6 lines
+01-02 08:22:45.064 13123 13123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:45.103 13123 13123 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:45.863  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:46.123 13123 13123 D AndroidRuntime: Shutting down VM
+01-02 08:22:46.235 13137 13137 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:46.266 13137 13137 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:46.274 13137 13137 D AndroidRuntime: Shutting down VM
+01-02 08:22:47.831  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 8 lines
+01-02 08:22:47.917 13147 13147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:47.949 13147 13147 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:47.961 13147 13147 D AndroidRuntime: Shutting down VM
+01-02 08:22:48.997  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 4 lines
+01-02 08:22:49.081 13157 13157 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:49.115 13157 13157 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:49.119 13157 13157 D AndroidRuntime: Shutting down VM
+01-02 08:22:49.995  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 6 lines
+01-02 08:22:50.361 13172 13172 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:50.397 13172 13172 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:50.996  5835  5910 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 2 lines
+01-02 08:22:51.417 13172 13172 D AndroidRuntime: Shutting down VM
+01-02 08:22:51.528 13185 13185 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:51.570 13185 13185 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:22:51.576 13185 13185 D AndroidRuntime: Shutting down VM
+01-02 08:22:53.679 13195 13195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:22:53.720 13195 13195 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:22:54.751 13195 13195 D AndroidRuntime: Shutting down VM
+01-02 08:22:54.931  1610  4036 I ActivityManager: Force stopping com.dojang.attendance appid=10077 user=0: from pid 13217
+01-02 08:22:54.931  1610  4036 I ActivityManager: Killing 5835:com.dojang.attendance/u0a77 (adj 0): stop com.dojang.attendance
+01-02 08:22:54.936  1610  4036 W ActivityManager: Force removing ActivityRecord{47f0882 u0 com.dojang.attendance/.MainActivity t7}: app died, no saved state
+01-02 08:22:54.941  1610  4036 I WindowManager: Failed to capture screenshot of Token{53a6b93 ActivityRecord{47f0882 u0 com.dojang.attendance/.MainActivity t7 f}} appWin=Window{bb252b7 u0 com.dojang.attendance/com.dojang.attendance.MainActivity} drawState=4
+01-02 08:22:54.967  1610  2369 I ActivityManager: START u0 {flg=0x10000000 cmp=com.dojang.attendance/.MainActivity} from uid 2000
+01-02 08:22:55.089  1610  1883 I ActivityManager: Start proc 13227:com.dojang.attendance/u0a77 for activity com.dojang.attendance/.MainActivity
+01-02 08:22:55.316 13227 13227 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:22:55.317 13227 13227 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:22:55.317 13227 13227 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:22:55.318 13227 13227 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:22:55.318 13227 13227 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:22:55.319 13227 13227 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:22:55.347 13227 13265 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.dojang.attendance/app_webview/variations_seed_new": /data/user/0/com.dojang.attendance/app_webview/variations_seed_new (No such file or directory)
+01-02 08:22:55.413  1610  2491 I ActivityManager: Start proc 13272:com.android.chrome:sandboxed_process0/u0i2 for webview_service com.dojang.attendance/org.chromium.content.app.SandboxedProcessService0
+01-02 08:22:55.924  1610  1648 I ActivityManager: Displayed com.dojang.attendance/.MainActivity: +856ms
+01-02 08:22:55.940 13227 13263 W cr_CrashFileManager: /data/user/0/com.dojang.attendance/cache/WebView/Crash Reports does not exist or is not a directory
+01-02 08:22:56.474 13227 13306 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 12 lines
+01-02 08:22:56.497 13227 13227 I chromium: [INFO:CONSOLE(0)] "Refused to load the image 'https://dojang.app.local/favicon.ico' because it violates the following Content Security Policy directive: "img-src data:".
+01-02 08:22:56.497 13227 13227 I chromium: ", source: https://dojang.app.local/index.html (0)
+01-02 08:23:00.745 13227 13306 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 4 lines
+01-02 08:23:02.065 13342 13342 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:02.102 13342 13342 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:03.144 13342 13342 D AndroidRuntime: Shutting down VM
+01-02 08:23:03.250 13357 13357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:03.281 13357 13357 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:03.289 13357 13357 D AndroidRuntime: Shutting down VM
+01-02 08:23:03.293 13357 13365 I AndroidRuntime: NOTE: attach of thread 'Binder:13357_1' failed
+01-02 08:23:03.951 13227 13306 I chatty  : uid=10077(u0_a77) com.dojang.attendance identical 20 lines
+01-02 08:23:05.399 13366 13366 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:05.445 13366 13366 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:06.469 13366 13366 D AndroidRuntime: Shutting down VM
+01-02 08:23:06.494  1610  3498 I ActivityManager: Force stopping com.dojang.attendance appid=10077 user=0: from pid 13383
+01-02 08:23:06.494  1610  3498 I ActivityManager: Killing 13227:com.dojang.attendance/u0a77 (adj 0): stop com.dojang.attendance
+01-02 08:23:06.499  1610  3498 W ActivityManager: Force removing ActivityRecord{5c7a0d9 u0 com.dojang.attendance/.MainActivity t8}: app died, no saved state
+01-02 08:23:06.511  1610  3498 I WindowManager: Failed to capture screenshot of Token{9d7ca9e ActivityRecord{5c7a0d9 u0 com.dojang.attendance/.MainActivity t8 f}} appWin=Window{698ee46 u0 com.dojang.attendance/com.dojang.attendance.MainActivity} drawState=4
+01-02 08:23:06.626  1610  1943 I ActivityManager: START u0 {flg=0x10000000 cmp=com.dojang.attendance/.MainActivity} from uid 2000
+01-02 08:23:06.707  1610  1629 I ActivityManager: Start proc 13393:com.dojang.attendance/u0a77 for activity com.dojang.attendance/.MainActivity
+01-02 08:23:06.998 13393 13393 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:23:06.999 13393 13393 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:23:07.000 13393 13393 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:23:07.000 13393 13393 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:23:07.004 13393 13393 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:23:07.005 13393 13393 I zygote64:   at void com.dojang.attendance.MainActivity.onCreate(android.os.Bundle) (MainActivity.kt:45)
+01-02 08:23:07.060 13393 13430 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.dojang.attendance/app_webview/variations_seed_new": /data/user/0/com.dojang.attendance/app_webview/variations_seed_new (No such file or directory)
+01-02 08:23:07.089  1610  1943 I ActivityManager: Start proc 13435:com.android.chrome:sandboxed_process0/u0i3 for webview_service com.dojang.attendance/org.chromium.content.app.SandboxedProcessService0
+01-02 08:23:07.565 13393 13426 W cr_CrashFileManager: /data/user/0/com.dojang.attendance/cache/WebView/Crash Reports does not exist or is not a directory
+01-02 08:23:07.599  1610  1648 I ActivityManager: Displayed com.dojang.attendance/.MainActivity: +896ms
+01-02 08:23:07.950 13393 13393 I chromium: [INFO:CONSOLE(0)] "Refused to load the image 'https://dojang.app.local/favicon.ico' because it violates the following Content Security Policy directive: "img-src data:".
+01-02 08:23:07.950 13393 13393 I chromium: ", source: https://dojang.app.local/index.html (0)
+01-02 08:23:15.729 13497 13497 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:15.766 13497 13497 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:16.813 13497 13497 D AndroidRuntime: Shutting down VM
+01-02 08:23:16.921 13512 13512 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:16.959 13512 13512 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:16.978 13512 13512 D AndroidRuntime: Shutting down VM
+01-02 08:23:18.467 13528 13528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:18.501 13528 13528 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:19.566 13528 13528 D AndroidRuntime: Shutting down VM
+01-02 08:23:19.669 13542 13542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:19.705 13542 13542 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:20.762 13542 13542 D AndroidRuntime: Shutting down VM
+01-02 08:23:20.866 13556 13556 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:20.901 13556 13556 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:20.921 13556 13556 D AndroidRuntime: Shutting down VM
+01-02 08:23:22.217 13566 13566 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:22.251 13566 13566 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:23.300 13566 13566 D AndroidRuntime: Shutting down VM
+01-02 08:23:23.402 13581 13581 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:23.435 13581 13581 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:23.451 13581 13581 D AndroidRuntime: Shutting down VM
+01-02 08:23:25.727 13596 13596 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:25.764 13596 13596 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:26.795 13596 13596 D AndroidRuntime: Shutting down VM
+01-02 08:23:26.899 13610 13610 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:26.935 13610 13610 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:27.966 13610 13610 D AndroidRuntime: Shutting down VM
+01-02 08:23:28.070 13624 13624 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:28.104 13624 13624 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:28.122 13624 13624 D AndroidRuntime: Shutting down VM
+01-02 08:23:29.605 13639 13639 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:29.640 13639 13639 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:30.667 13639 13639 D AndroidRuntime: Shutting down VM
+01-02 08:23:30.777 13653 13653 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:30.815 13653 13653 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:31.845 13653 13653 D AndroidRuntime: Shutting down VM
+01-02 08:23:31.957 13666 13666 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:31.995 13666 13666 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:32.012 13666 13666 D AndroidRuntime: Shutting down VM
+01-02 08:23:33.315 13676 13676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:33.350 13676 13676 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:34.381 13676 13676 D AndroidRuntime: Shutting down VM
+01-02 08:23:34.491 13690 13690 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:34.525 13690 13690 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:34.533 13690 13690 D AndroidRuntime: Shutting down VM
+01-02 08:23:35.969 13705 13705 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:36.001 13705 13705 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:36.005 13705 13705 D AndroidRuntime: Shutting down VM
+01-02 08:23:37.106 13715 13715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:37.143 13715 13715 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:38.167 13715 13715 D AndroidRuntime: Shutting down VM
+01-02 08:23:38.277 13729 13729 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:38.313 13729 13729 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:38.319 13729 13729 D AndroidRuntime: Shutting down VM
+01-02 08:23:40.605 13744 13744 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:40.644 13744 13744 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:41.673 13744 13744 D AndroidRuntime: Shutting down VM
+01-02 08:23:41.774 13758 13758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:41.805 13758 13758 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:41.813 13758 13758 D AndroidRuntime: Shutting down VM
+01-02 08:23:43.270 13773 13773 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:43.306 13773 13773 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:44.347 13773 13773 D AndroidRuntime: Shutting down VM
+01-02 08:23:44.453 13786 13786 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:44.487 13786 13786 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:45.525 13786 13786 D AndroidRuntime: Shutting down VM
+01-02 08:23:45.628 13800 13800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:45.661 13800 13800 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:45.668 13800 13800 D AndroidRuntime: Shutting down VM
+01-02 08:23:47.132 13815 13815 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:47.168 13815 13815 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:48.192 13815 13815 D AndroidRuntime: Shutting down VM
+01-02 08:23:48.305 13829 13829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:48.340 13829 13829 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:49.363 13829 13829 D AndroidRuntime: Shutting down VM
+01-02 08:23:49.481 13843 13843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:49.514 13843 13843 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:49.532 13843 13843 D AndroidRuntime: Shutting down VM
+01-02 08:23:50.980 13858 13858 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:51.014 13858 13858 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:51.018 13858 13858 D AndroidRuntime: Shutting down VM
+01-02 08:23:52.120 13868 13868 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:52.158 13868 13868 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:53.178 13868 13868 D AndroidRuntime: Shutting down VM
+01-02 08:23:53.281 13881 13881 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:53.314 13881 13881 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:53.320 13881 13881 D AndroidRuntime: Shutting down VM
+01-02 08:23:54.627 13891 13891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:54.666 13891 13891 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:55.693 13891 13891 D AndroidRuntime: Shutting down VM
+01-02 08:23:55.795 13904 13904 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:55.826 13904 13904 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:55.833 13904 13904 D AndroidRuntime: Shutting down VM
+01-02 08:23:57.285 13919 13919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:57.323 13919 13919 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:23:58.356 13919 13919 D AndroidRuntime: Shutting down VM
+01-02 08:23:58.466 13934 13934 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:23:58.499 13934 13934 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:23:58.507 13934 13934 D AndroidRuntime: Shutting down VM
+01-02 08:24:03.800 13949 13949 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:03.839 13949 13949 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:04.864 13949 13949 D AndroidRuntime: Shutting down VM
+01-02 08:24:04.966 13963 13963 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:05.000 13963 13963 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:05.005 13963 13963 D AndroidRuntime: Shutting down VM
+01-02 08:24:05.036  1610  3498 I ActivityManager: START u0 {act=android.intent.action.CHOOSER flg=0x1 cmp=android/com.android.internal.app.ChooserActivity clip={text/uri-list U:content://com.dojang.attendance.fileprovider/reports/Farid_Hassan_Classes_Nov_2026-Jan_2027.pdf} (has extras)} from uid 10077
+01-02 08:24:10.289 14089 14089 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:10.321 14089 14089 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:10.341 14089 14089 D AndroidRuntime: Shutting down VM
+01-02 08:24:11.470 14100 14100 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:11.501 14100 14100 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:11.510 14100 14100 D AndroidRuntime: Shutting down VM
+01-02 08:24:12.612 14111 14111 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:12.643 14111 14111 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:12.646 14111 14111 D AndroidRuntime: Shutting down VM
+01-02 08:24:13.746 14121 14121 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:13.776 14121 14121 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:13.780 14121 14121 D AndroidRuntime: Shutting down VM
+01-02 08:24:14.881 14131 14131 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:14.918 14131 14131 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:15.944 14131 14131 D AndroidRuntime: Shutting down VM
+01-02 08:24:16.050 14145 14145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:16.082 14145 14145 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:16.090 14145 14145 D AndroidRuntime: Shutting down VM
+01-02 08:24:18.366 14161 14161 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:18.403 14161 14161 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:19.425 14161 14161 D AndroidRuntime: Shutting down VM
+01-02 08:24:19.529 14176 14176 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:19.560 14176 14176 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:19.568 14176 14176 D AndroidRuntime: Shutting down VM
+01-02 08:24:21.022 14191 14191 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:21.060 14191 14191 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:22.084 14191 14191 D AndroidRuntime: Shutting down VM
+01-02 08:24:22.188 14205 14205 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:22.221 14205 14205 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:22.225 14205 14205 D AndroidRuntime: Shutting down VM
+01-02 08:24:23.334 14215 14215 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:23.371 14215 14215 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:24.392 14215 14215 D AndroidRuntime: Shutting down VM
+01-02 08:24:24.502 14229 14229 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:24.536 14229 14229 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:24.542 14229 14229 D AndroidRuntime: Shutting down VM
+01-02 08:24:26.813 14246 14246 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:26.849 14246 14246 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:27.874 14246 14246 D AndroidRuntime: Shutting down VM
+01-02 08:24:27.978 14260 14260 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:28.010 14260 14260 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:28.016 14260 14260 D AndroidRuntime: Shutting down VM
+01-02 08:24:29.480 14275 14275 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:29.518 14275 14275 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:30.556 14275 14275 D AndroidRuntime: Shutting down VM
+01-02 08:24:30.657 14289 14289 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:30.689 14289 14289 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:30.697 14289 14289 D AndroidRuntime: Shutting down VM
+01-02 08:24:32.157 14305 14305 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:32.198 14305 14305 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:33.242 14305 14305 D AndroidRuntime: Shutting down VM
+01-02 08:24:33.345 14319 14319 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:33.376 14319 14319 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:33.378 14319 14319 D AndroidRuntime: Shutting down VM
+01-02 08:24:34.492 14329 14329 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:34.526 14329 14329 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:34.532 14329 14329 D AndroidRuntime: Shutting down VM
+01-02 08:24:34.544 14329 14338 I AndroidRuntime: NOTE: attach of thread 'Binder:14329_2' failed
+01-02 08:24:35.637 14339 14339 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:35.674 14339 14339 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:36.701 14339 14339 D AndroidRuntime: Shutting down VM
+01-02 08:24:36.807 14353 14353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:36.839 14353 14353 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:36.844 14353 14353 D AndroidRuntime: Shutting down VM
+01-02 08:24:38.954 14363 14363 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:38.989 14363 14363 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 08:24:40.006 14363 14363 D AndroidRuntime: Shutting down VM
+01-02 08:24:40.109 14377 14377 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:40.140 14377 14377 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:40.148 14377 14377 D AndroidRuntime: Shutting down VM
+01-02 08:24:42.392 14392 14392 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 08:24:42.424 14392 14392 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 08:24:42.442 14392 14392 D AndroidRuntime: Shutting down VM
