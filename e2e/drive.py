@@ -59,7 +59,7 @@ for k in range(5):
 # the file of the app he has now, opened by the new app
 shot('today-old-data'); tap('Members', wait=2); shot('members'); has('Nur Aisyah', 'old data opens'); tap('Nur Aisyah'); shot('student'); tap('Send report'); tap('Last 3 months'); tap('Preview report', wait=5); shot('student-pdf'); back(); back(); back()
 # a coach by hand, with IC
-tap('Add member'); tap('Coach', last=True); shot('coach-form'); e = edits(); print('fields', len(e)); poke(e[0]); sh('input text Grace'); time.sleep(1); back(); poke(edits()[2]); sh('input text 900412005678'); time.sleep(1); back(); shot('coach-filled'); tap('Save coach', wait=2); has('Grace', 'coach added'); tap('Grace'); shot('coach-new'); has('900412••••••', 'IC hidden'); hasnt('Payments ', 'no money on a coach'); back()
+tap('Add member'); tap('Coach', last=True); shot('coach-form'); e = edits(); print('fields', len(e)); poke(e[0]); sh("input text 'Grace@[x]'"); time.sleep(1); back(); poke(edits()[2]); sh('input text 900412005678'); time.sleep(1); back(); shot('coach-filled'); tap('Save coach', wait=2); has('Grace', 'coach added'); tap('Grace'); shot('coach-new'); has('Grace@[x]', 'symbols in a name'); has('900412••••••', 'IC hidden'); hasnt('Payments ', 'no money on a coach'); back()
 f = sh(f'run-as {PKG} cat files/data.json'); print('PASS' if len(f) > 1000 and '900412005678' not in f else 'FAIL', 'IC locked in the phone file')
 # stock by hand
 tap('Stock', wait=2); tap('Add item'); e = edits(); poke(e[0]); sh('input text Belt'); time.sleep(1); back(); poke(edits()[-1]); sh('input text 7'); time.sleep(1); back(); shot('item'); tap('Save item', wait=2); has('Belt', 'stock item added'); shot('stock')
