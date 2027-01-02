@@ -1,0 +1,77 @@
+Android 14 versionName=113.0.5672.136
+tap Members
+PASS old data opens
+tap Nur Aisyah
+tap Send report
+tap Last 3 months
+tap Preview report
+tap Add member
+tap Coach
+fields 4
+tap Save coach
+PASS coach added
+tap Grace
+PASS IC hidden
+PASS no money on a coach
+PASS IC locked in the phone file
+tap Add member
+TYPED 'Bala a/l Kumar' ['', '', '', '', 'Dojang', '', '', '', '', '', '', 'Bala al Kumar', '13/40']
+TYPED 'ONeil-Tan (B)' ['', '', '', '', 'Dojang', '', '', '', '', '', '', 'ONeilTan B', '10/40']
+TYPED 'Siti_Nur, Ain.' ['', '', '', '', 'Dojang', '', '', '', '', '', '', 'SitiNur Ain', '11/40']
+TYPED 'Ali [New] #%*!~' ['', '', '', '', 'Dojang', '', '', '', '', '', '', 'Ali New ', '8/40']
+TYPED 'Ben [x]' ['', '', '', '', 'Dojang', '', '', '', '', '', '', 'Ben x', '5/40']
+TYPED 'Ben x y' ['', '', '', '', 'Dojang', '', '', '', '', '', '', 'Ben x y', '7/40']
+tap Stock
+tap Add item
+tap Save item
+PASS stock item added
+tap Stock
+PASS stock there after a restart
+tap Choose date
+tap Previous month
+tap 24 December
+PASS coaches on Today
+tap Unassign Farid Hassan
+PASS asks first
+tap Keep
+tap Assign coach
+tap Members
+tap Farid Hassan
+PASS coach profile
+tap Requests
+PASS coach request
+tap Add request
+tap Send report
+tap Last 3 months
+tap Preview report
+tap Share
+tap Stock
+tap Uniform
+PASS history has the coach
+tap Settings
+tap Taman Desa Hall
+NOT FOUND Add students to this class []
+PASS no coach in the class drawer
+NOT FOUND Payments []
+NOT FOUND Venue report []
+Traceback (most recent call last):
+  File "/home/runner/work/dojang-attendance/dojang-attendance/e2e/drive.py", line 88, in <module>
+    log = adb('logcat', '-d').stdout.decode(errors='replace')
+          ~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dojang-attendance/dojang-attendance/e2e/drive.py", line 6, in adb
+    return subprocess.run(['adb', *a], capture_output=True, timeout=t)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['adb', 'logcat', '-d']' timed out after 60 seconds
