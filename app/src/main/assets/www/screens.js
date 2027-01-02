@@ -6,7 +6,7 @@
   const BELT = { 'No belt': 'transparent', White: '#FFFFFF', Yellow: '#F5CE2E', Green: '#2E9E4F', Blue: '#2F6FD6', Red: '#C8102E', Black: '#1B1B1B' };
   const beltText = (b) => (!b || b === 'No belt' ? 'No belt' : b + ' belt');
   const beltColor = (b) => BELT[b] || 'transparent';
-  const initials = (n) => n.trim().split(/\s+/).map((w) => w[0] || '').slice(0, 2).join('').toUpperCase();
+  const initials = (n) => n.trim().split(/\s+/).map((w) => w.replace(/[\x00-@\[-`{-\u00BF\u2000-\u2BFF]/g, '')[0] || '').filter(Boolean).slice(0, 2).join('').toUpperCase();
   const num = (n) => (n < 0 ? '−' + -n : String(n));
   const word = (n) => (n === 1 ? ' credit' : ' credits');
   const signed = (n) => (n > 0 ? '+' : '−') + Math.abs(n) + (Math.abs(n) === 1 ? ' credit' : ' credits');
@@ -274,10 +274,10 @@
     dim() { return !!this.state.confirm; }
     closeOne() { if (this.state.confirm) { this.set({ confirm: false }); return true; } return false; }
     vals() {
-      const MAX = 40, st = this.state, edit = !!this.id, name = st.name.trim(), old = edit ? S.student(this.id) : null, left = edit ? S.credits(this.id) : 0, full = st.name.length >= MAX, ahead = edit ? S.paidFrom(this.id, D.monthKey(D.today())) : [], icPart = st.ic.length > 0 && st.ic.length < 12, coach = st.role === 'Coach', was = edit && S.isCoach(old) ? 'Coach' : 'Student', toCoach = st.confirm === 'Coach', icTwice = st.ic.length === 12 && S.usedBy('ic', st.ic, this.id), tmTwice = S.usedBy('tm', st.tm.toUpperCase(), this.id), ok = !!name && (coach || !!st.plan) && !icPart && !icTwice && !tmTwice;
+      const MAX = 40, st = this.state, edit = !!this.id, name = st.name.trim(), old = edit ? S.student(this.id) : null, left = edit ? S.credits(this.id) : 0, full = st.name.length >= MAX, ahead = edit ? S.paidFrom(this.id, D.monthKey(D.today())) : [], icPart = st.ic.length > 0 && st.ic.length < 12, coach = st.role === 'Coach', was = edit && S.isCoach(old) ? 'Coach' : 'Student', toCoach = st.confirm === 'Coach', icTwice = st.ic.length === 12 && S.usedBy('ic', st.ic, this.id), tmTwice = S.usedBy('tm', st.tm.toUpperCase(), this.id), ok = /[A-Za-z]/.test(name) && (coach || !!st.plan) && !icPart && !icTwice && !tmTwice;
       return Object.assign({
         name: st.name, nameMax: MAX, nameCount: st.name.length + '/' + MAX, countColor: full ? '#C8102E' : '#8A93A6', nameBorder: full ? '#C8102E' : '#E2E5EC',
-        setName: (e) => this.set({ name: e.target.value.replace(/[^A-Za-z ]/g, '').replace(/ {2,}/g, ' ').replace(/^ /, '').slice(0, MAX) }),
+        setName: (e) => this.set({ name: e.target.value.replace(/[^A-Za-z !-\/:-@\[-`{-~\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u2022\u00B7\u20AC\u00A3\u00A5]/g, '').replace(/ {2,}/g, ' ').replace(/^[ ']+/, '').slice(0, MAX) }),
         isStudent: !coach,
         roles: ['Student', 'Coach'].map((n) => { const on = st.role === n; return { label: n, on: on, border: on ? INK : '#D5D9E2', borderW: on ? '2px' : '1px', pick: () => { if (on) return; blur(); if (edit && was === 'Student' && n === 'Coach') this.set({ confirm: 'Coach' }); else this.set({ role: n, plan: edit ? old.plan || null : st.plan }); } }; }),
         plans: ['Credits', 'Monthly'].map((p) => { const on = st.plan === p; return { label: p, on: on, border: on ? INK : '#D5D9E2', borderW: on ? '2px' : '1px', pick: () => { if (on) return; if (edit && old.plan === 'Credits' && p === 'Monthly' && left !== 0) { blur(); this.set({ confirm: 'Monthly' }); } else if (edit && old.plan === 'Monthly' && p === 'Credits' && ahead.length) { blur(); this.set({ confirm: 'Credits' }); } else this.set({ plan: p }); } }; }),
